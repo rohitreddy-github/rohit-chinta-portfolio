@@ -61,7 +61,9 @@ async function main() {
     .png({ palette: true, colours: 2, compressionLevel: 9 })
     .toFile(path.join(OUT, 'rohit-duotone.png'));
 
-  console.log(`portrait: ${w}x${h} from ${src} -> ${OUT}/rohit.jpg, rohit-color.webp, rohit-duotone.png`);
+  console.log(
+    `portrait: ${w}x${h} from ${src} -> ${OUT}/rohit.jpg, rohit-color.webp, rohit-duotone.png`,
+  );
 }
 
 main();

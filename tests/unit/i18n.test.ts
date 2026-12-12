@@ -46,3 +46,23 @@ describe('i18n message files', () => {
     expect(mismatched).toEqual([]);
   });
 });
+
+describe('ICU syntax', () => {
+  it('every message parses with intl-messageformat', async () => {
+    const { IntlMessageFormat } = await import('intl-messageformat');
+    const broken: string[] = [];
+    for (const [file, tree] of [
+      ['en', en],
+      ['de', de],
+    ] as const) {
+      for (const [k, v] of leaves(tree as Tree)) {
+        try {
+          new IntlMessageFormat(v, file);
+        } catch {
+          broken.push(`${file}:${k}`);
+        }
+      }
+    }
+    expect(broken).toEqual([]);
+  });
+});

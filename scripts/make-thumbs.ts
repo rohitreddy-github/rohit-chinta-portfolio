@@ -19,7 +19,10 @@ async function main() {
     const doc = await pdf(path.join(DIR, file), { scale: 2 });
     const first = await doc.getPage(1);
     const target = path.join(OUT, file.replace(/\.pdf$/, '.webp'));
-    await sharp(first).resize({ width: 640, withoutEnlargement: true }).webp({ quality: 78 }).toFile(target);
+    await sharp(first)
+      .resize({ width: 640, withoutEnlargement: true })
+      .webp({ quality: 78 })
+      .toFile(target);
     console.log(`thumb: ${target}`);
   }
 }

@@ -777,3 +777,36 @@
     overflow: hidden;
   }
 }
+
+/* ---------- Terminal modal (§11.1) ---------- */
+@layer components {
+  .terminal-dialog {
+    width: min(860px, calc(100vw - 24px));
+    height: min(560px, calc(100dvh - 80px));
+    max-width: none;
+    max-height: none;
+    margin: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--fg);
+    box-shadow: 6px 6px 0 var(--orange);
+  }
+  .terminal-dialog .term {
+    border-color: var(--yellow);
+  }
+  .terminal-dialog::backdrop {
+    background: color-mix(in srgb, var(--bg) 80%, transparent);
+  }
+  .term-input {
+    outline: none;
+    font-size: 16px; /* prevents iOS zoom */
+  }
+  .term-input-row {
+    border-bottom: 2px solid transparent;
+    padding-bottom: 2px;
+  }
+  .term-input-row:focus-within {
+    border-bottom-color: var(--yellow); /* visible focus indicator */
+  }
+}
