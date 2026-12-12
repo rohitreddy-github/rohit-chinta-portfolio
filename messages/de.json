@@ -1,0 +1,273 @@
+{
+  "Meta": {
+    "title": "Rohit Nagendra Reddy Chinta — CS · Edge AI · Risk-aware ML",
+    "description": "Portfolio von Rohit Nagendra Reddy Chinta, B.Tech Informatik an der SRM University-AP: Forschung zu risikobewusstem ML und Edge AI, produktive ML-Projekte und eine Bewerbung für einen englischsprachigen M.Sc. in Deutschland (WS 2027).",
+    "ogAlt": "RNRC//OS: Rohit Nagendra Reddy Chinta"
+  },
+  "Nav": {
+    "skip": "Zum Inhalt springen",
+    "primary": "Abschnitte",
+    "menu": "Menü",
+    "closeMenu": "Menü schließen",
+    "openTerminal": "Terminal öffnen",
+    "terminalShort": "Terminal",
+    "downloadCv": "CV",
+    "downloadCvLong": "Lebenslauf herunterladen (PDF)",
+    "toggleTheme": "Helles / dunkles Design umschalten",
+    "language": "Sprache",
+    "switchTo": "Sprache wechseln zu {lang}",
+    "home": "RNRC//OS: zurück nach oben",
+    "sections": {
+      "about": "Über mich",
+      "research": "Forschung",
+      "projects": "Projekte",
+      "experience": "Erfahrung",
+      "skills": "Kenntnisse",
+      "academics": "Studium",
+      "certifications": "Zertifikate",
+      "contact": "Kontakt"
+    }
+  },
+  "Boot": {
+    "line1": "[ OK ] Forschung wird eingebunden…",
+    "line2": "[ OK ] Projekte werden geladen…",
+    "line3": "[ OK ] Risiko wird kalibriert (α = 0,05)…",
+    "line4": "[ OK ] RNRC//OS bereit.",
+    "skip": "beliebige Taste zum Überspringen"
+  },
+  "Hero": {
+    "whoami": "whoami",
+    "pressStart": "Press start",
+    "ctaCv": "Lebenslauf herunterladen",
+    "ctaResearch": "Forschung ansehen",
+    "ctaContact": "Kontakt",
+    "statusLabel": "Status",
+    "hudLabel": "Spielerwerte"
+  },
+  "Stage": {
+    "label": "STAGE",
+    "about": { "title": "Über mich", "comment": "// wer hinter dem Prompt sitzt" },
+    "research": {
+      "title": "Forschung",
+      "comment": "// 1 eingereicht · 1 Manuskript · 1 Seed Grant"
+    },
+    "projects": {
+      "title": "Projekte",
+      "comment": "// Dinge, die ich gebaut habe – und die tatsächlich laufen"
+    },
+    "experience": { "title": "Besiegte Endgegner", "comment": "// git log --career" },
+    "skills": {
+      "title": "Inventar",
+      "comment": "// ausgerüstete Gegenstände · Stufen laut Lebenslauf"
+    },
+    "academics": { "title": "Studium", "comment": "// Noten, Lehrveranstaltungen, Testergebnisse" },
+    "certifications": { "title": "Zertifikate", "comment": "// geprüft und verifizierbar" },
+    "contact": {
+      "title": "Weiter? ▸ Münze einwerfen",
+      "comment": "// jede Nachricht landet direkt in meinem Postfach"
+    }
+  },
+  "About": {
+    "location": "Wohnort",
+    "university": "Universität",
+    "graduation": "Abschluss"
+  },
+  "Research": {
+    "role": "Rolle",
+    "authors": "Autoren",
+    "mentor": "Betreuung",
+    "keyNumbers": "Kennzahlen",
+    "contribution": "Schwerpunkte",
+    "abstract": "Abstract",
+    "preprint": "Preprint auf Anfrage",
+    "preprintSubject": "Anfrage Preprint: {title}",
+    "underReview": "Im Begutachtungsverfahren: Das vollständige Paper sende ich Ihnen gerne auf Anfrage.",
+    "plannedOutputs": "Geplante Ergebnisse",
+    "pipeline": "Pipeline",
+    "details": "Details",
+    "back": "Zurück zur Forschung",
+    "noLinks": "Noch kein öffentlicher Link",
+    "illustration": "18 mögliche Schwebepositionen; die Drohne wechselt nur selten."
+  },
+  "Projects": {
+    "featured": "hervorgehoben",
+    "team": "Teamprojekt",
+    "problem": "Problem",
+    "built": "Was ich gebaut habe",
+    "numbers": "Zahlen",
+    "stack": "Stack",
+    "repo": "Repo ↗",
+    "architecture": "Architektur",
+    "hideArchitecture": "Architektur ausblenden",
+    "archiveCmd": "ls ~/archive",
+    "archiveText": "mehr auf GitHub ↗",
+    "storyHook": "Story"
+  },
+  "Experience": {
+    "legend": "Linien",
+    "research": "Forschung",
+    "industry": "Industrie",
+    "leadership": "Engagement",
+    "terminus": "Endhaltestelle",
+    "next": "M.Sc. · Deutschland · WS 2027 ▸",
+    "expand": "Details anzeigen",
+    "collapse": "Details ausblenden",
+    "mapLabel": "Liniennetzplan des Werdegangs, chronologisch"
+  },
+  "Skills": {
+    "usedIn": "Eingesetzt in: {list}",
+    "notInProjects": "In den Projekten oben nicht aufgeführt",
+    "level": "Stufe {level} von 4",
+    "levelNote": "Pips = Niveau laut Lebenslauf (■■■■ fortgeschritten · ■■■□ mittel · ■■□□ Grundkenntnisse). Keine Pips = kein Niveau angegeben."
+  },
+  "Academics": {
+    "degrees": "Ausbildung",
+    "coursework": "Relevante Lehrveranstaltungen",
+    "scores": "Testergebnisse",
+    "languages": "Sprachen"
+  },
+  "Certs": {
+    "verify": "prüfen ↗",
+    "view": "PDF ansehen ↗",
+    "credentialId": "Zertifikats-ID",
+    "issuer": "Aussteller",
+    "stampTop": "GEPRÜFT",
+    "thumbAlt": "Erste Seite des Zertifikats: {title}"
+  },
+  "Contact": {
+    "formTitle": "Paket senden",
+    "name": "Name",
+    "email": "E-Mail",
+    "role": "Ich bin …",
+    "roles": {
+      "professor": "Professor:in / Zulassung",
+      "recruiter": "Recruiter:in",
+      "student": "Student:in",
+      "other": "Sonstiges"
+    },
+    "subject": "Betreff",
+    "message": "Nachricht",
+    "honeypot": "Dieses Feld bitte leer lassen",
+    "submit": "Senden",
+    "sending": "Übertragung läuft…",
+    "success": "[ OK ] Paket zugestellt. Vielen Dank für Ihre Nachricht.",
+    "errorGeneric": "[ ERR ] Übertragung fehlgeschlagen. Bitte versuchen Sie es erneut oder schreiben Sie mir direkt eine E-Mail.",
+    "errorRate": "[ ERR ] Limit erreicht (3 pro Stunde). Bitte versuchen Sie es später erneut oder schreiben Sie mir direkt.",
+    "errorValidation": "[ ERR ] Bitte prüfen Sie die markierten Felder.",
+    "errorTooFast": "[ ERR ] Das ging sehr schnell. Bitte warten Sie einige Sekunden und senden Sie erneut.",
+    "errors": {
+      "name": "Bitte geben Sie Ihren Namen ein (2–100 Zeichen).",
+      "email": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+      "role": "Bitte wählen Sie eine Option.",
+      "subject": "Bitte geben Sie einen Betreff ein (3–150 Zeichen).",
+      "message": "Bitte schreiben Sie eine Nachricht (10–5000 Zeichen)."
+    },
+    "direct": "Direkte Kontaktwege",
+    "emailLabel": "E-Mail",
+    "phoneLabel": "Telefon",
+    "linkedinLabel": "LinkedIn",
+    "githubLabel": "GitHub",
+    "jsHint": "zum Anzeigen JavaScript aktivieren",
+    "privacyNote": "Ihre Nachricht wird in meiner Datenbank gespeichert und an mein Postfach weitergeleitet. Siehe Datenschutzhinweis."
+  },
+  "Footer": {
+    "closed": "connection closed · 0 packets lost",
+    "impressum": "Impressum / Kontakt",
+    "privacy": "Datenschutz",
+    "cvPage": "Lebenslauf zum Drucken",
+    "deNote": "Deutschsprachige Fassung – Deutschkenntnisse: A2 (in Vorbereitung auf B1)",
+    "responsible": "Verantwortlich für den Inhalt",
+    "source": "Gebaut mit Next.js · gehostet auf Vercel"
+  },
+  "Terminal": {
+    "title": "rohit@srm-ap: ~",
+    "label": "Interaktives Terminal",
+    "inputLabel": "Befehl",
+    "close": "Terminal schließen",
+    "welcome": "RNRC//OS-Terminal. Geben Sie `help` ein und drücken Sie Enter. Tab vervollständigt, ↑/↓ blättert im Verlauf, Esc schließt.",
+    "notFound": "Befehl nicht gefunden: {cmd} — versuchen Sie `help`",
+    "helpHeader": "verfügbare Befehle:",
+    "help": {
+      "help": "Befehle auflisten",
+      "whoami": "Wer ist Rohit?",
+      "about": "Kurzprofil",
+      "research": "Forschungsprojekte · research <n> für Details",
+      "projects": "Projekte · projects <n> für Details",
+      "skills": "Inventar",
+      "academics": "Abschlüsse und Noten",
+      "scores": "Testergebnisse",
+      "certs": "Zertifikate",
+      "cv": "Lebenslauf herunterladen (PDF)",
+      "contact": "zum Kontaktformular springen",
+      "lang": "Sprache wechseln: lang de | lang en",
+      "theme": "Design wechseln: theme dark | theme light",
+      "github": "GitHub-Profil öffnen",
+      "linkedin": "LinkedIn-Profil öffnen",
+      "sudo": "sudo hire rohit",
+      "clear": "Bildschirm leeren",
+      "history": "Befehlsverlauf anzeigen",
+      "exit": "Terminal schließen"
+    },
+    "usage": "Verwendung: {usage}",
+    "outOfRange": "Kein Eintrag {n}. Gültig: 1–{max}",
+    "listHint": "`{cmd} <n>` für Details eingeben",
+    "role": "Rolle",
+    "status": "Status",
+    "stack": "Stack",
+    "repo": "Repo",
+    "levelUnknown": "kein Niveau angegeben",
+    "opening": "öffne {target}…",
+    "downloading": "Lebenslauf wird heruntergeladen…",
+    "scrolling": "springe zu {target}…",
+    "langSwitched": "Sprache wird auf {lang} umgestellt…",
+    "themeSwitched": "Design: {theme}",
+    "sudoReply": "[sudo] Passwort für recruiter: ********\nZugriff gewährt. Einstellungssequenz wird gestartet…\nNächster Schritt: eine E-Mail an {email}",
+    "sudoDenied": "Netter Versuch. Verwendung: sudo hire rohit",
+    "emailHidden": "die E-Mail-Adresse (siehe Kontaktbereich)",
+    "historyEmpty": "noch kein Verlauf",
+    "bye": "connection closed · 0 packets lost"
+  },
+  "Privacy": {
+    "title": "Datenschutz",
+    "updated": "Stand: Dezember 2026",
+    "intro": "Dies ist ein persönliches Portfolio. Ich erhebe so wenige Daten wie möglich und gebe sie niemals weiter oder verkaufe sie.",
+    "cookiesTitle": "Keine Cookies",
+    "cookies": "Die öffentliche Website setzt keine Cookies und verwendet keine Tracker von Drittanbietern. Ihre Design-Auswahl wird ausschließlich im localStorage Ihres Browsers gespeichert. Das einzige Cookie ist das Login-Cookie des privaten Admin-Bereichs, das Besucher nie erhalten.",
+    "logTitle": "Was protokolliert wird",
+    "log": "Pro Seitenaufruf wird ein kleiner Datensatz gespeichert: der Seitenpfad, die Sprache, der Hostname der verweisenden Website, ein grober Gerätetyp (Mobil / Tablet / Desktop), das vom Hosting-Anbieter aus der Anfrage abgeleitete Land sowie ein Besucher-Hash. Der Hash wird aus Ihrer IP-Adresse, dem User-Agent Ihres Browsers und einem täglich wechselnden Salt berechnet, sodass Besuche nicht über Tage hinweg verknüpft werden können; die IP-Adresse selbst wird nie gespeichert. Lebenslauf-Downloads, Terminal-Befehle (nur die Anzahl) und Kontaktanfragen werden auf dieselbe Weise gezählt. Bots werden ignoriert. Sendet Ihr Browser „Do Not Track“ oder „Global Privacy Control“, wird nichts protokolliert.",
+    "vercelTitle": "Hosting und Vercel Web Analytics",
+    "vercel": "Die Website wird von Vercel gehostet. Vercel Web Analytics und Speed Insights werden im cookielosen Modus eingesetzt, um aggregierte Besuchszahlen und die Performance zu messen.",
+    "contactTitle": "Kontaktformular",
+    "contact": "Wenn Sie das Kontaktformular nutzen, werden Ihr Name, Ihre E-Mail-Adresse, Ihre Rolle, der Betreff und die Nachricht in einer Datenbank (Neon, Postgres) gespeichert und über Resend an mein Postfach weitergeleitet, damit ich antworten kann. Für die Begrenzung der Anfragen wird ein gesalzener Hash Ihrer IP-Adresse gespeichert.",
+    "retentionTitle": "Speicherdauer",
+    "retention": "Seitenaufrufe und Nachrichten werden höchstens 12 Monate gespeichert und danach gelöscht.",
+    "rightsTitle": "Ihre Rechte",
+    "rights": "Sie können jederzeit Auskunft darüber verlangen, welche Daten ich über Sie gespeichert habe, und deren Berichtigung oder Löschung verlangen. Schreiben Sie dazu an die unten genannte E-Mail-Adresse oder nutzen Sie das Kontaktformular.",
+    "contactLine": "Kontakt"
+  },
+  "Cv": {
+    "title": "Lebenslauf",
+    "print": "Drucken / Als PDF speichern",
+    "downloadPdf": "Original-PDF herunterladen",
+    "back": "Zurück zur Website",
+    "personal": "Persönliche Angaben",
+    "education": "Ausbildung",
+    "research": "Forschung",
+    "projects": "Projekte",
+    "experience": "Erfahrung & Engagement",
+    "skills": "Kenntnisse",
+    "languages": "Sprachen",
+    "certifications": "Zertifikate",
+    "coursework": "Relevante Lehrveranstaltungen",
+    "email": "E-Mail",
+    "phone": "Telefon",
+    "location": "Wohnort",
+    "web": "Web",
+    "generated": "Erstellt aus denselben Inhalten wie die Website."
+  },
+  "NotFound": {
+    "title": "404 · Level nicht gefunden",
+    "body": "Diese Seite existiert nicht. Vielleicht wurde sie verschoben – oder nie veröffentlicht.",
+    "home": "Zurück zum Start"
+  }
+}
