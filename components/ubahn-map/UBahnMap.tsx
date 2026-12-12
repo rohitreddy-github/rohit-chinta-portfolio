@@ -1,20 +1,18 @@
 import { useLocale, useTranslations } from 'next-intl';
 import { stations, type Station } from '@/content';
-import { researchDatesTodo } from '@/content/experience';
 import { Section } from '@/components/ui/Section';
 import { SectionHeader } from '@/components/ui/SectionHeader';
-import { Todo } from '@/components/ui/Todo';
+import { GpaChart } from './GpaChart';
 
 type Line = Station['line'];
 
 const COLOR: Record<Line, string> = {
   research: 'var(--yellow)',
   industry: 'var(--orange)',
-  leadership: 'var(--fg)',
   terminus: 'var(--fg)',
 };
-// Track heights in the SVG (viewBox 0 0 900 150)
-const ROW_Y: Record<Line, number> = { research: 30, industry: 75, leadership: 120, terminus: 75 };
+// Track heights in the SVG (viewBox 0 0 900 105)
+const ROW_Y: Record<Line, number> = { research: 30, industry: 75, terminus: 75 };
 const colX = (i: number) => 50 + i * 100;
 
 function firstIndex(line: Line) {
@@ -31,10 +29,6 @@ export function UBahnMap() {
 
   // Lines run from their first station to the terminus, bending in like a real network map.
   const paths: { line: Line; d: string }[] = [
-    {
-      line: 'leadership',
-      d: `M${colX(firstIndex('leadership'))} ${ROW_Y.leadership} H${tx - 60} L${tx} ${ty}`,
-    },
     { line: 'industry', d: `M${colX(firstIndex('industry'))} ${ROW_Y.industry} H${tx}` },
     {
       line: 'research',
@@ -42,7 +36,7 @@ export function UBahnMap() {
     },
   ];
 
-  const legend: Line[] = ['research', 'industry', 'leadership'];
+  const legend: Line[] = ['research', 'industry'];
 
   return (
     <Section id="experience" labelledBy="experience-title">
@@ -66,7 +60,7 @@ export function UBahnMap() {
 
       <div className="ubahn" data-reveal>
         {/* Desktop map graphic (decorative; the list below carries all information) */}
-        <svg viewBox="0 0 900 150" className="hidden w-full lg:block" aria-hidden="true">
+        <svg viewBox="0 0 900 105" className="hidden w-full lg:block" aria-hidden="true">
           {paths.map((p) => (
             <path
               key={p.line}
@@ -183,7 +177,10 @@ export function UBahnMap() {
           </li>
         </ol>
       </div>
-      <Todo>{researchDatesTodo}</Todo>
+      <div className="mt-14" data-reveal>
+        <h3 className="text-hud text-muted mb-4">{t('semesterTitle')}</h3>
+        <GpaChart />
+      </div>
     </Section>
   );
 }

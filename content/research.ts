@@ -136,10 +136,8 @@ export const research = z.array(researchSchema).parse([
       en: 'Engineering research prototype — not a diagnostic device.',
       de: 'Technischer Forschungsprototyp – kein Diagnosegerät.',
     },
-    todos: [
-      'TODO(ROHIT): confirm status/venue (under review? where?)',
-      'TODO(ROHIT): DOI/link once published',
-    ],
+    statusNote: { en: 'Ready to submit', de: 'Bereit zur Einreichung' },
+    linkNote: { en: 'Not yet submitted', de: 'Noch nicht eingereicht' },
   },
   {
     slug: 'vcci',
@@ -208,9 +206,6 @@ export const research = z.array(researchSchema).parse([
       { label: { en: 'Prototype', de: 'Prototyp' }, done: true },
       { label: { en: 'Research dataset', de: 'Forschungsdatensatz' }, done: false },
       { label: { en: 'Publication', de: 'Publikation' }, done: false },
-    ],
-    todos: [
-      'TODO(ROHIT): confirm final MCU. The proposal says XIAO ESP32-C3, the CV says XIAO nRF52840 Sense.',
     ],
   },
 ]);

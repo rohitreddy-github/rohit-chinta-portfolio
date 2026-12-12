@@ -3,9 +3,7 @@ import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { HudChip, Tag } from '@/components/ui/HudChip';
 import { Monogram } from '@/components/ui/Monogram';
-import { Pips } from '@/components/ui/Pips';
 import { SectionHeader } from '@/components/ui/SectionHeader';
-import { Stamp } from '@/components/ui/Stamp';
 import { Prompt, TerminalWindow } from '@/components/ui/TerminalWindow';
 import { ThemeToggle } from '@/components/theme/ThemeToggle';
 
@@ -68,8 +66,6 @@ function Specimen() {
         <HudChip tone="orange">In progress</HudChip>
         <HudChip tone="muted">Muted</HudChip>
         <Tag>FastAPI</Tag>
-        <Pips level={3} label="Level 3 of 4" />
-        <Stamp top="GEPRÜFT" bottom="2026" />
       </div>
       <Card label="PRJ-01" className="col-span-12 p-6 md:col-span-6">
         <h3 className="text-h3">Card title</h3>

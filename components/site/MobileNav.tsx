@@ -11,7 +11,7 @@ export function MobileNav({
 }) {
   const ref = useRef<HTMLDetailsElement>(null);
   return (
-    <details ref={ref} className="group relative xl:hidden">
+    <details ref={ref} className="group relative min-[1480px]:hidden">
       <summary className="btn btn-ghost h-9 cursor-pointer list-none px-2 [&::-webkit-details-marker]:hidden">
         <span aria-hidden="true" className="font-pixel text-[0.7rem]">
           ≡

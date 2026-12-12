@@ -1,6 +1,5 @@
 import { useLocale, useTranslations } from 'next-intl';
 import { inventory, usedIn } from '@/content';
-import { Pips } from '@/components/ui/Pips';
 import { Section } from '@/components/ui/Section';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 
@@ -17,7 +16,7 @@ export function Inventory() {
     <Section id="skills" labelledBy="skills-title">
       <SectionHeader
         id="skills-title"
-        stage={5}
+        stage={6}
         stageLabel={ts('label')}
         title={ts('skills.title')}
         comment={ts('skills.comment')}
@@ -46,11 +45,6 @@ export function Inventory() {
                       <span className="block text-left text-[0.95rem] leading-tight">
                         {item.name}
                       </span>
-                      {item.level ? (
-                        <Pips level={item.level} label={t('level', { level: item.level })} />
-                      ) : (
-                        <span className="h-2" aria-hidden="true" />
-                      )}
                     </button>
                     <span role="tooltip" id={tipId} className="slot-tip">
                       {used.length ? t('usedIn', { list: used.join(', ') }) : t('notInProjects')}
@@ -61,7 +55,6 @@ export function Inventory() {
             </ul>
           </div>
         ))}
-        <p className="text-muted font-mono text-xs">{t('levelNote')}</p>
       </div>
     </Section>
   );

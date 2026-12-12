@@ -1,5 +1,5 @@
 import { useLocale, useTranslations } from 'next-intl';
-import { about, CV_PATH, profile } from '@/content';
+import { about, APS_PATH, CV_PATH, profile } from '@/content';
 import { Button } from '@/components/ui/Button';
 import { Prompt } from '@/components/ui/TerminalWindow';
 import { TerminalLink } from '@/components/site/TerminalButton';
@@ -43,6 +43,9 @@ export function Hero() {
         <div className="col-span-12 flex flex-wrap items-center gap-4 pt-2">
           <Button href={CV_PATH} download data-track="cv_download">
             ↓ {t('ctaCv')}
+          </Button>
+          <Button href={APS_PATH} download data-track="aps_download" variant="secondary">
+            ↓ {t('ctaAps')}
           </Button>
           <Button href="#research" variant="secondary">
             {t('ctaResearch')}

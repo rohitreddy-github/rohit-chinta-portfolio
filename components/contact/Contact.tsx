@@ -21,7 +21,7 @@ export function Contact({
     <Section id="contact" labelledBy="contact-title">
       <SectionHeader
         id="contact-title"
-        stage={8}
+        stage={9}
         stageLabel={ts('label')}
         title={ts('contact.title')}
         comment={ts('contact.comment')}

@@ -26,7 +26,10 @@ export function TopBar() {
           <span className="text-hud text-fg hidden sm:inline">RNRC//OS</span>
         </a>
 
-        <nav aria-label={t('primary')} className="hidden min-w-0 flex-1 justify-center xl:flex">
+        <nav
+          aria-label={t('primary')}
+          className="hidden min-w-0 flex-1 justify-center min-[1480px]:flex"
+        >
           <ol className="flex items-center gap-x-4 font-mono text-[0.78rem]">
             {links.map((l) => (
               <li key={l.href}>
@@ -38,7 +41,7 @@ export function TopBar() {
           </ol>
         </nav>
 
-        <div className="ml-auto flex items-center gap-2 xl:ml-0">
+        <div className="ml-auto flex items-center gap-2 min-[1480px]:ml-0">
           <a
             href={CV_PATH}
             download

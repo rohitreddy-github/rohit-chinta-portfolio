@@ -22,6 +22,7 @@
       "research": "Forschung",
       "projects": "Projekte",
       "experience": "Erfahrung",
+      "extracurriculars": "Engagement",
       "skills": "Kenntnisse",
       "academics": "Studium",
       "certifications": "Zertifikate",
@@ -39,6 +40,7 @@
     "whoami": "whoami",
     "pressStart": "Press start",
     "ctaCv": "Lebenslauf herunterladen",
+    "ctaAps": "APS herunterladen",
     "ctaResearch": "Forschung ansehen",
     "ctaContact": "Kontakt",
     "statusLabel": "Status",
@@ -46,7 +48,7 @@
   },
   "Stage": {
     "label": "STAGE",
-    "about": { "title": "Über mich", "comment": "// wer hinter dem Prompt sitzt" },
+    "about": { "title": "Über mich", "comment": "// wen Sie hier kennenlernen" },
     "research": {
       "title": "Forschung",
       "comment": "// 1 eingereicht · 1 Manuskript · 1 Seed Grant"
@@ -55,10 +57,11 @@
       "title": "Projekte",
       "comment": "// Dinge, die ich gebaut habe – und die tatsächlich laufen"
     },
-    "experience": { "title": "Besiegte Endgegner", "comment": "// git log --career" },
+    "experience": { "title": "Besiegte Endgegner", "comment": "// git log --semesters" },
+    "extracurriculars": { "title": "Engagement", "comment": "// jenseits von Labor und Hörsaal" },
     "skills": {
       "title": "Inventar",
-      "comment": "// ausgerüstete Gegenstände · Stufen laut Lebenslauf"
+      "comment": "// ausgerüstete Gegenstände"
     },
     "academics": { "title": "Studium", "comment": "// Noten, Lehrveranstaltungen, Testergebnisse" },
     "certifications": { "title": "Zertifikate", "comment": "// geprüft und verifizierbar" },
@@ -70,7 +73,8 @@
   "About": {
     "location": "Wohnort",
     "university": "Universität",
-    "graduation": "Abschluss"
+    "graduation": "Abschluss",
+    "hobbies": "Hobbys"
   },
   "Research": {
     "role": "Rolle",
@@ -107,18 +111,29 @@
     "legend": "Linien",
     "research": "Forschung",
     "industry": "Industrie",
-    "leadership": "Engagement",
     "terminus": "Endhaltestelle",
     "next": "M.Sc. · Deutschland · WS 2027 ▸",
     "expand": "Details anzeigen",
     "collapse": "Details ausblenden",
-    "mapLabel": "Liniennetzplan des Werdegangs, chronologisch"
+    "mapLabel": "Liniennetzplan des Werdegangs, chronologisch",
+    "semesterTitle": "CGPA nach Semestern",
+    "semester": "Semester {n}",
+    "sgpa": "SGPA",
+    "cgpa": "CGPA",
+    "credits": "{n} Credits",
+    "examMonth": "Prüfung",
+    "upcoming": "Ausstehend",
+    "upcomingNote": "S7–S8 · bis Jun. 2027",
+    "byJune2027": "bis Jun. 2027",
+    "cgpaLong": "CGPA (kumuliert)",
+    "sgpaLong": "SGPA (pro Semester)",
+    "semesterShort": "Semester",
+    "creditsShort": "Credits",
+    "chartSummary": "Liniendiagramm: Der kumulierte CGPA ist in jedem Semester gestiegen, von {from} nach Semester 1 auf {to} nach Semester {n}. Die Semester 7 und 8 werden bis Juni 2027 abgeschlossen."
   },
   "Skills": {
     "usedIn": "Eingesetzt in: {list}",
-    "notInProjects": "In den Projekten oben nicht aufgeführt",
-    "level": "Stufe {level} von 4",
-    "levelNote": "Pips = Niveau laut Lebenslauf (■■■■ fortgeschritten · ■■■□ mittel · ■■□□ Grundkenntnisse). Keine Pips = kein Niveau angegeben."
+    "notInProjects": "In den Projekten oben nicht aufgeführt"
   },
   "Academics": {
     "degrees": "Ausbildung",
@@ -131,7 +146,6 @@
     "view": "PDF ansehen ↗",
     "credentialId": "Zertifikats-ID",
     "issuer": "Aussteller",
-    "stampTop": "GEPRÜFT",
     "thumbAlt": "Erste Seite des Zertifikats: {title}"
   },
   "Contact": {
@@ -254,7 +268,8 @@
     "education": "Ausbildung",
     "research": "Forschung",
     "projects": "Projekte",
-    "experience": "Erfahrung & Engagement",
+    "experience": "Erfahrung",
+    "extracurriculars": "Engagement",
     "skills": "Kenntnisse",
     "languages": "Sprachen",
     "certifications": "Zertifikate",

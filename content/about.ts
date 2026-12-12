@@ -21,12 +21,15 @@ export const about = aboutSchema.parse({
     de: 'Deutsche Universitäten verbinden strenge Theorie mit Forschung, die am Ende in echter Hardware landet – genau die Brücke, auf der meine Arbeit steht. Ich suche ein Masterstudium, in dem verteilte Systeme, Edge AI und Machine Learning von Menschen gelehrt werden, die selbst darin publizieren, und in dem ich früh einer Forschungsgruppe beitreten kann. Ich bereite mich ernsthaft vor: IELTS 7.5, dMAT 281/400 und Deutsch auf A2-Niveau – weil ich dort leben möchte, nicht nur studieren.',
   },
   photoCaption: {
-    en: 'Fig. 01 — R. N. R. Chinta · B.Tech CSE, SRM University-AP · hover for colour',
-    de: 'Abb. 01 — R. N. R. Chinta · B.Tech Informatik, SRM University-AP · Hover für Farbe',
+    en: 'Fig. 01 — R. N. R. Chinta · B.Tech CSE, SRM University-AP',
+    de: 'Abb. 01 — R. N. R. Chinta · B.Tech Informatik, SRM University-AP',
   },
   photoAlt: {
     en: 'Portrait photo of Rohit Nagendra Reddy Chinta',
     de: 'Porträtfoto von Rohit Nagendra Reddy Chinta',
   },
-  hobbiesTodo: 'TODO(ROHIT): optional hobbies line',
+  hobbies: {
+    en: 'Sports, reading, listening to music and travelling.',
+    de: 'Sport, Lesen, Musik hören und Reisen.',
+  },
 });

@@ -6,6 +6,7 @@ import { Academics } from '@/components/academics/Academics';
 import { BootSequence } from '@/components/boot/BootSequence';
 import { Certifications } from '@/components/certs/Certifications';
 import { Contact } from '@/components/contact/Contact';
+import { Extracurriculars } from '@/components/extracurriculars/Extracurriculars';
 import { Hero } from '@/components/hero/Hero';
 import { HudStrip } from '@/components/hud/HudStrip';
 import { Inventory } from '@/components/inventory/Inventory';
@@ -45,6 +46,9 @@ export default async function Home({ params }: PageProps<'/[locale]'>) {
         </Suspense>
         <Suspense>
           <UBahnMap />
+        </Suspense>
+        <Suspense>
+          <Extracurriculars />
         </Suspense>
         <Suspense>
           <Inventory />

@@ -22,6 +22,7 @@
       "research": "Research",
       "projects": "Projects",
       "experience": "Experience",
+      "extracurriculars": "Extracurriculars",
       "skills": "Skills",
       "academics": "Academics",
       "certifications": "Certs",
@@ -39,6 +40,7 @@
     "whoami": "whoami",
     "pressStart": "Press start",
     "ctaCv": "Download CV",
+    "ctaAps": "Download APS",
     "ctaResearch": "View research",
     "ctaContact": "Contact",
     "statusLabel": "Status",
@@ -46,11 +48,15 @@
   },
   "Stage": {
     "label": "STAGE",
-    "about": { "title": "About", "comment": "// who is behind the prompt" },
+    "about": { "title": "About", "comment": "// who you are getting to know" },
     "research": { "title": "Research", "comment": "// 1 submitted · 1 manuscript · 1 seed grant" },
     "projects": { "title": "Projects", "comment": "// things I built that actually run" },
-    "experience": { "title": "Bosses defeated", "comment": "// git log --career" },
-    "skills": { "title": "Inventory", "comment": "// equipped items · levels taken from my CV" },
+    "experience": { "title": "Bosses defeated", "comment": "// git log --semesters" },
+    "extracurriculars": {
+      "title": "Extracurriculars",
+      "comment": "// beyond the lab and the classroom"
+    },
+    "skills": { "title": "Inventory", "comment": "// equipped items" },
     "academics": { "title": "Academics", "comment": "// grades, coursework, test scores" },
     "certifications": { "title": "Certifications", "comment": "// inspected and verifiable" },
     "contact": {
@@ -61,7 +67,8 @@
   "About": {
     "location": "Based in",
     "university": "University",
-    "graduation": "Graduation"
+    "graduation": "Graduation",
+    "hobbies": "Hobbies"
   },
   "Research": {
     "role": "Role",
@@ -98,18 +105,29 @@
     "legend": "Lines",
     "research": "Research",
     "industry": "Industry",
-    "leadership": "Leadership",
     "terminus": "Terminus",
     "next": "M.Sc. · Germany · WS 2027 ▸",
     "expand": "Show details",
     "collapse": "Hide details",
-    "mapLabel": "Career line map, in chronological order"
+    "mapLabel": "Career line map, in chronological order",
+    "semesterTitle": "Semester-wise CGPA",
+    "semester": "Semester {n}",
+    "sgpa": "SGPA",
+    "cgpa": "CGPA",
+    "credits": "{n} credits",
+    "examMonth": "Exam",
+    "upcoming": "Upcoming",
+    "upcomingNote": "S7–S8 · by Jun 2027",
+    "byJune2027": "by Jun 2027",
+    "cgpaLong": "CGPA (cumulative)",
+    "sgpaLong": "SGPA (per semester)",
+    "semesterShort": "Semester",
+    "creditsShort": "Credits",
+    "chartSummary": "Line chart: cumulative CGPA rose every semester, from {from} after semester 1 to {to} after semester {n}. Semesters 7 and 8 will be completed by June 2027."
   },
   "Skills": {
     "usedIn": "Used in: {list}",
-    "notInProjects": "Not shown in the projects above",
-    "level": "Level {level} of 4",
-    "levelNote": "Pips = level stated on my CV (■■■■ advanced · ■■■□ intermediate · ■■□□ basic). No pips = no level stated."
+    "notInProjects": "Not shown in the projects above"
   },
   "Academics": {
     "degrees": "Education",
@@ -122,7 +140,6 @@
     "view": "view PDF ↗",
     "credentialId": "Credential ID",
     "issuer": "Issuer",
-    "stampTop": "GEPRÜFT",
     "thumbAlt": "First page of the certificate: {title}"
   },
   "Contact": {
@@ -245,7 +262,8 @@
     "education": "Education",
     "research": "Research",
     "projects": "Projects",
-    "experience": "Experience & leadership",
+    "experience": "Experience",
+    "extracurriculars": "Extracurriculars",
     "skills": "Skills",
     "languages": "Languages",
     "certifications": "Certifications",

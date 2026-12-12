@@ -11,9 +11,6 @@ const url = z.string().url();
 const number = z.object({ value: z.string().min(1), label: l10n });
 const link = z.object({ label: l10n, href: z.string().min(1) });
 
-/** A visible TODO(ROHIT) placeholder (rendered on the page and listed in the README). */
-export const todo = z.string().startsWith('TODO(ROHIT):');
-
 export const profileSchema = z.object({
   name: z.string(),
   shortName: z.string(),
@@ -35,7 +32,7 @@ export const aboutSchema = z.object({
   whyGermany: l10n,
   photoCaption: l10n,
   photoAlt: l10n,
-  hobbiesTodo: todo,
+  hobbies: l10n,
 });
 
 export const researchSchema = z.object({
@@ -58,7 +55,10 @@ export const researchSchema = z.object({
   disclaimer: l10n.optional(),
   plannedOutputs: z.array(z.object({ label: l10n, done: z.boolean() })).optional(),
   preprintOnRequest: z.boolean().default(false),
-  todos: z.array(todo).default([]),
+  /** Extra chip next to the status chip (e.g. "Ready to submit"). */
+  statusNote: l10n.optional(),
+  /** Plain note shown where a link/DOI would go (e.g. "Not yet submitted"). */
+  linkNote: l10n.optional(),
 });
 
 export const projectSchema = z.object({
@@ -82,7 +82,7 @@ export const projectSchema = z.object({
 
 export const stationSchema = z.object({
   id: z.string(),
-  line: z.enum(['leadership', 'industry', 'research', 'terminus']),
+  line: z.enum(['industry', 'research', 'terminus']),
   date: l10n,
   title: l10n,
   org: l10n.optional(),
@@ -109,7 +109,6 @@ export const degreeSchema = z.object({
   board: z.string().optional(),
   period: l10n,
   grade: l10n,
-  todo: todo.optional(),
 });
 export const academicsSchema = z.object({
   degrees: z.array(degreeSchema).min(1),

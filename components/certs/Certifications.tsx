@@ -1,12 +1,9 @@
 import Image from 'next/image';
 import { useLocale, useTranslations } from 'next-intl';
 import { certifications } from '@/content';
-import { certsProfileTodo } from '@/content/certifications';
 import { Card } from '@/components/ui/Card';
 import { Section } from '@/components/ui/Section';
 import { SectionHeader } from '@/components/ui/SectionHeader';
-import { Stamp } from '@/components/ui/Stamp';
-import { Todo } from '@/components/ui/Todo';
 
 export function Certifications() {
   const locale = useLocale() as 'en' | 'de';
@@ -17,7 +14,7 @@ export function Certifications() {
     <Section id="certifications" labelledBy="certifications-title">
       <SectionHeader
         id="certifications-title"
-        stage={7}
+        stage={8}
         stageLabel={ts('label')}
         title={ts('certifications.title')}
         comment={ts('certifications.comment')}
@@ -39,9 +36,6 @@ export function Certifications() {
                   sizes="(min-width: 1024px) 270px, (min-width: 640px) 45vw, 90vw"
                   className="object-contain"
                 />
-                <span className="bg-raised/90 absolute right-2 bottom-3">
-                  <Stamp top={t('stampTop')} bottom={c.year} />
-                </span>
               </div>
               <p className="text-hud text-muted mt-4">{c.issuer}</p>
               <h3 className="font-display mt-1 text-lg leading-tight font-semibold">
@@ -73,7 +67,6 @@ export function Certifications() {
           </li>
         ))}
       </ul>
-      <Todo>{certsProfileTodo}</Todo>
     </Section>
   );
 }

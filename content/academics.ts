@@ -16,13 +16,14 @@ export const academics = academicsSchema.parse({
       grade: { en: 'CGPA 8.51 / 10 (85.1%)', de: 'CGPA 8,51 / 10 (85,1 %)' },
     },
     {
-      // Stream (MPC?) is unconfirmed, so the spec says to write just "Intermediate Education".
-      title: { en: 'Intermediate Education', de: 'Intermediate Education (Sekundarstufe II)' },
+      title: {
+        en: 'Intermediate Education (MPC)',
+        de: 'Intermediate Education (MPC, Sekundarstufe II)',
+      },
       institution: 'Pragathi Junior College',
       board: 'Board of Intermediate Education AP',
       period: { en: '2021 – 2023', de: '2021 – 2023' },
       grade: { en: '90.5%', de: '90,5 %' },
-      todo: 'TODO(ROHIT): confirm stream (MPC?)',
     },
     {
       title: { en: 'Secondary (SSC)', de: 'Sekundarabschluss (SSC)' },

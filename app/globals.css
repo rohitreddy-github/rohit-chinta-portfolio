@@ -418,38 +418,6 @@
     }
   }
 
-  /* ---------- Prüfstempel (inspection stamp) ---------- */
-  .stamp {
-    display: inline-flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 0.25rem 0.6rem;
-    border: 2px solid var(--orange-ink);
-    outline: 1px solid var(--orange-ink);
-    outline-offset: 2px;
-    color: var(--orange-ink);
-    font-family: var(--font-pixel);
-    font-size: 0.66rem;
-    line-height: 1.35;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    transform: rotate(-6deg);
-  }
-
-  /* ---------- Skill pips ---------- */
-  .pips {
-    display: inline-flex;
-    gap: 3px;
-  }
-  .pips > i {
-    width: 8px;
-    height: 8px;
-    border: 1px solid var(--yellow);
-  }
-  .pips > i[data-on='true'] {
-    background: var(--yellow);
-  }
-
   /* ---------- Links ---------- */
   .link {
     text-decoration: underline;
@@ -548,14 +516,65 @@
 
 /* ---------- Portrait: duotone → colour on hover/focus ---------- */
 @layer components {
-  .portrait-color {
-    opacity: 0;
-    transition: opacity 220ms steps(4);
+  .portrait-frame {
+    overflow: hidden;
+    border-radius: 8px;
+    margin: 6px;
+    /* German flag as a slim frame, from the photo outwards: black, red, gold */
+    box-shadow:
+      0 0 0 2px #000000,
+      0 0 0 4px #dd0000,
+      0 0 0 6px #ffce00;
   }
-  .portrait:hover .portrait-color,
-  .portrait :focus-visible .portrait-color,
-  .portrait [tabindex]:focus .portrait-color {
-    opacity: 1;
+}
+
+/* ---------- Semester GPA line chart ---------- */
+@layer components {
+  .gpa-chart text {
+    font-family: var(--font-mono);
+  }
+  .gpa-axis {
+    fill: var(--fg-muted);
+    font-size: 12px;
+  }
+  .gpa-axis-strong {
+    fill: var(--fg);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .gpa-note {
+    fill: var(--fg-muted);
+    font-size: 13px;
+  }
+  .gpa-value {
+    fill: var(--fg);
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .gpa-point {
+    cursor: default;
+  }
+  .gpa-point:hover circle {
+    r: 8;
+  }
+  .gpa-line {
+    stroke-dashoffset: 0;
+  }
+  .gpa-table th,
+  .gpa-table td {
+    border-bottom: 1px solid var(--line);
+    padding: 0.4rem 0.5rem;
+    text-align: right;
+    white-space: nowrap;
+  }
+  .gpa-table th[scope='row'] {
+    color: var(--fg-muted);
+    font-weight: 400;
+    text-align: left;
+  }
+  .gpa-table thead th {
+    color: var(--fg-muted);
+    font-weight: 600;
   }
 }
 
@@ -921,8 +940,7 @@
   .no-print,
   .skip-link,
   dialog,
-  .boot,
-  [data-todo] {
+  .boot {
     display: none !important;
   }
   .cv-sheet {

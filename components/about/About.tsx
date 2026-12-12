@@ -4,7 +4,6 @@ import { RichText } from '@/components/ui/RichText';
 import { Section } from '@/components/ui/Section';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { Prompt, TerminalWindow } from '@/components/ui/TerminalWindow';
-import { Todo } from '@/components/ui/Todo';
 import { Portrait } from './Portrait';
 
 export function About() {
@@ -42,7 +41,10 @@ export function About() {
               <dd>{profile.graduation[locale]}</dd>
             </div>
           </dl>
-          <Todo>{about.hobbiesTodo}</Todo>
+          <p className="text-base">
+            <span className="text-hud text-muted mr-3">{t('hobbies')}</span>
+            {about.hobbies[locale]}
+          </p>
         </div>
 
         {/* asymmetric: photo offset to columns 9–12 with a museum-label caption */}

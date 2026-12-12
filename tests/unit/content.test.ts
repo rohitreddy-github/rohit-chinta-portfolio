@@ -15,9 +15,9 @@ function collectL10n(value: unknown, path = '', out: Array<[string, unknown]> = 
 describe('content layer', () => {
   it('parses with zod (import would throw otherwise)', () => {
     expect(content.research).toHaveLength(3);
-    expect(content.projects).toHaveLength(4);
+    expect(content.projects).toHaveLength(3);
     expect(content.certifications).toHaveLength(4);
-    expect(content.stations.length).toBeGreaterThanOrEqual(8);
+    expect(content.stations.length).toBeGreaterThanOrEqual(5);
   });
 
   it('every localised field has non-empty EN and DE text', () => {
@@ -27,6 +27,8 @@ describe('content layer', () => {
       research: content.research,
       projects: content.projects,
       stations: content.stations,
+      extracurriculars: content.extracurriculars,
+      semesters: content.semesters,
       inventory: content.inventory,
       academics: content.academics,
       certifications: content.certifications,
@@ -36,13 +38,8 @@ describe('content layer', () => {
     expect(bad).toEqual([]);
   });
 
-  it('keeps projects in the spec order P1..P4', () => {
-    expect(content.projects.map((p) => p.slug)).toEqual([
-      'sentinel',
-      'estimate',
-      'event-approval',
-      'insightboard',
-    ]);
+  it('keeps projects in order', () => {
+    expect(content.projects.map((p) => p.slug)).toEqual(['sentinel', 'estimate', 'event-approval']);
   });
 
   it('never presents Rohit as SailmCalm lead author', () => {
@@ -57,9 +54,7 @@ describe('content layer', () => {
 
   it('derives "used in" from project tags', () => {
     const python = content.inventory[0].items.find((i) => i.name === 'Python')!;
-    expect(content.usedIn(python)).toEqual(
-      expect.arrayContaining(['Sentinel', 'EstiMate', 'InsightBoard']),
-    );
+    expect(content.usedIn(python)).toEqual(expect.arrayContaining(['Sentinel', 'EstiMate']));
   });
 
   it('only uses CV levels 2..4', () => {

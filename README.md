@@ -60,17 +60,19 @@ All are documented in [`.env.example`](.env.example). Never commit real values (
 All text lives in typed files and is validated with zod at build time. The build (and `npm test`) fails if
 an English or German string is missing.
 
-| What                                                  | File                                   |
-| ----------------------------------------------------- | -------------------------------------- |
-| Name, taglines, phone, links, HUD strip               | `content/profile.ts`                   |
-| Hero sub-line, About, "Why Germany", photo caption    | `content/about.ts`                     |
-| Research entries                                      | `content/research.ts`                  |
-| Projects                                              | `content/projects.ts`                  |
-| U-Bahn map stations                                   | `content/experience.ts`                |
-| Skills inventory (levels only from the CV: 4 / 3 / 2) | `content/skills.ts`                    |
-| Degrees, coursework, test scores, languages           | `content/academics.ts`                 |
-| Certifications                                        | `content/certifications.ts`            |
-| UI labels, buttons, terminal output, privacy text     | `messages/en.json`, `messages/de.json` |
+| What                                               | File                                   |
+| -------------------------------------------------- | -------------------------------------- |
+| Name, taglines, phone, links, HUD strip            | `content/profile.ts`                   |
+| Hero sub-line, About, "Why Germany", photo caption | `content/about.ts`                     |
+| Research entries                                   | `content/research.ts`                  |
+| Projects                                           | `content/projects.ts`                  |
+| U-Bahn map stations                                | `content/experience.ts`                |
+| Skills inventory                                   | `content/skills.ts`                    |
+| Degrees, coursework, test scores, languages        | `content/academics.ts`                 |
+| Semester-wise CGPA (Bosses defeated)               | `content/semesters.ts`                 |
+| Extracurriculars                                   | `content/extracurriculars.ts`          |
+| Certifications                                     | `content/certifications.ts`            |
+| UI labels, buttons, terminal output, privacy text  | `messages/en.json`, `messages/de.json` |
 
 Inline `**bold**`, `*italic*` and `` `code` `` work in long-form content. The terminal, the printable CV
 (`/en/cv`, `/de/cv`) and the sitemap are generated from the same files, so they stay in sync automatically.
@@ -131,20 +133,9 @@ No cookies on the public site (next-intl's locale cookie is disabled). Page view
 daily-rotating salted hash, never a raw IP; DNT / Global Privacy Control are honoured; bots are skipped.
 See `/en/privacy`.
 
-## 7. Open items (`TODO(ROHIT)`)
-
-Visible on the site as dashed orange boxes until resolved:
-
-- `content/research.ts`: SailmCalm publication status/venue · DOI/link once published · VCCI final MCU
-  (XIAO ESP32-C3 vs XIAO nRF52840 Sense)
-- `content/experience.ts`: exact start months for the research items
-- `content/academics.ts`: Intermediate stream (MPC?)
-- `content/about.ts`: optional hobbies line
-- `content/certifications.ts`: Google Cloud Skills Boost / Credly profile links
-
-Not shown on the site:
+## 7. Housekeeping
 
 - Have a German speaker review `messages/de.json` and the `de` strings in `content/`
 - Optional: live demo URLs for projects
-- Update `public/cv/…pdf` whenever the resume changes
-- Set your email in `.env.local` and Vercel (`CONTACT_TO_EMAIL`, `NEXT_PUBLIC_CONTACT_EMAIL`)
+- Update `public/cv/Rohit_Nagendra_Reddy_Chinta_CV.pdf` whenever the resume changes
+- Add semester 7 and 8 results to `content/semesters.ts` when they are published

@@ -5,7 +5,6 @@ import type { ResearchItem } from '@/content';
 import { Card } from '@/components/ui/Card';
 import { HudChip, Tag } from '@/components/ui/HudChip';
 import { RichText } from '@/components/ui/RichText';
-import { Todo } from '@/components/ui/Todo';
 import { Pipeline } from './Pipeline';
 import { PreprintButton } from './PreprintButton';
 import { UavIllustration } from './UavIllustration';
@@ -52,12 +51,8 @@ export function ResearchCard({ item, index }: { item: ResearchItem; index: numbe
         <div className="flex flex-wrap items-center gap-2">
           <HudChip tone={TONE[item.status]}>{item.statusLabel[locale]}</HudChip>
           {item.subLabel ? <HudChip tone="muted">{item.subLabel[locale]}</HudChip> : null}
+          {item.statusNote ? <HudChip tone="muted">{item.statusNote[locale]}</HudChip> : null}
         </div>
-        {item.todos
-          .filter((x) => x.includes('status'))
-          .map((x) => (
-            <Todo key={x}>{x}</Todo>
-          ))}
 
         <h3 className="text-h3 mt-4">
           <a href={`/${locale}/research/${item.slug}`} className="hover:text-accent-ink">
@@ -165,11 +160,9 @@ export function ResearchCard({ item, index }: { item: ResearchItem; index: numbe
               ))}
             </ul>
           )}
-          {item.todos
-            .filter((x) => !x.includes('status'))
-            .map((x) => (
-              <Todo key={x}>{x}</Todo>
-            ))}
+          {item.linkNote ? (
+            <p className="text-muted mt-3 font-mono text-xs">{item.linkNote[locale]}</p>
+          ) : null}
         </div>
 
         <div className="mt-auto flex flex-wrap items-center gap-3">

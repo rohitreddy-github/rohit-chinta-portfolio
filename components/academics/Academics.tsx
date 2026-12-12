@@ -3,7 +3,6 @@ import { academics } from '@/content';
 import { Tag } from '@/components/ui/HudChip';
 import { Section } from '@/components/ui/Section';
 import { SectionHeader } from '@/components/ui/SectionHeader';
-import { Todo } from '@/components/ui/Todo';
 
 export function Academics() {
   const locale = useLocale() as 'en' | 'de';
@@ -14,7 +13,7 @@ export function Academics() {
     <Section id="academics" labelledBy="academics-title">
       <SectionHeader
         id="academics-title"
-        stage={6}
+        stage={7}
         stageLabel={ts('label')}
         title={ts('academics.title')}
         comment={ts('academics.comment')}
@@ -34,7 +33,6 @@ export function Academics() {
                     {d.board ? ` · ${d.board}` : ''}
                   </p>
                   <p className="text-muted mt-1 font-mono text-xs">{d.period[locale]}</p>
-                  {d.todo ? <Todo>{d.todo}</Todo> : null}
                 </div>
                 <p
                   className={

@@ -1,6 +1,8 @@
 import { about } from './about';
 import { academics } from './academics';
 import { certifications } from './certifications';
+import { extracurriculars } from './extracurriculars';
+import { semesters } from './semesters';
 import { stations } from './experience';
 import { profile } from './profile';
 import { projects } from './projects';
@@ -8,7 +10,18 @@ import { research } from './research';
 import { inventory } from './skills';
 import type { InventoryItem, L10n, Locale } from './schema';
 
-export { about, academics, certifications, inventory, profile, projects, research, stations };
+export {
+  about,
+  academics,
+  certifications,
+  extracurriculars,
+  inventory,
+  profile,
+  projects,
+  research,
+  semesters,
+  stations,
+};
 export type * from './schema';
 
 export function t(value: L10n, locale: Locale): string {
@@ -21,10 +34,11 @@ export const SECTIONS = [
   { id: 'research', stage: 2 },
   { id: 'projects', stage: 3 },
   { id: 'experience', stage: 4 },
-  { id: 'skills', stage: 5 },
-  { id: 'academics', stage: 6 },
-  { id: 'certifications', stage: 7 },
-  { id: 'contact', stage: 8 },
+  { id: 'extracurriculars', stage: 5 },
+  { id: 'skills', stage: 6 },
+  { id: 'academics', stage: 7 },
+  { id: 'certifications', stage: 8 },
+  { id: 'contact', stage: 9 },
 ] as const;
 export type SectionId = (typeof SECTIONS)[number]['id'];
 
@@ -38,4 +52,5 @@ export function usedIn(item: InventoryItem): string[] {
   return hits;
 }
 
+export const APS_PATH = '/docs/APS_Certificate_Rohit_Nagendra_Reddy_Chinta.pdf';
 export const CV_PATH = '/cv/Rohit_Nagendra_Reddy_Chinta_CV.pdf';

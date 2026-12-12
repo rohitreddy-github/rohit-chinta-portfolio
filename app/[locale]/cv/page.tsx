@@ -8,6 +8,7 @@ import {
   profile,
   projects,
   research,
+  extracurriculars,
   stations,
 } from '@/content';
 import { ContactReveal } from '@/components/contact/Reveal';
@@ -33,9 +34,7 @@ export default async function CvPage({ params }: PageProps<'/[locale]/cv'>) {
   const t = await getTranslations({ locale, namespace: 'Cv' });
   const ta = await getTranslations({ locale, namespace: 'Academics' });
   const tokens = contactTokens();
-  const experience = stations
-    .filter((s) => s.line === 'industry' || s.line === 'leadership')
-    .reverse();
+  const experience = stations.filter((s) => s.line === 'industry').reverse();
 
   return (
     <main id="main" className="cv-page">
@@ -168,6 +167,21 @@ export default async function CvPage({ params }: PageProps<'/[locale]/cv'>) {
                   ))}
                 </ul>
               ) : null}
+            </div>
+          ))}
+        </section>
+
+        <section>
+          <H>{t('extracurriculars')}</H>
+          {extracurriculars.map((e) => (
+            <div key={e.id} className="cv-item">
+              <div className="cv-row">
+                <strong>
+                  {e.title[locale]}
+                  {e.org ? `, ${e.org[locale]}` : ''}
+                </strong>
+                <span>{e.date[locale]}</span>
+              </div>
             </div>
           ))}
         </section>
