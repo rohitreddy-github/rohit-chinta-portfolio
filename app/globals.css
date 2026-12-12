@@ -810,3 +810,129 @@
     border-bottom-color: var(--yellow); /* visible focus indicator */
   }
 }
+
+/* ---------- Printable CV (§11.4) ---------- */
+@layer components {
+  .cv-page {
+    padding-bottom: 4rem;
+  }
+  .cv-sheet {
+    --ink: #141412;
+    --soft: #4a473f;
+    max-width: 210mm;
+    margin: 0 auto;
+    padding: 16mm 15mm;
+    background: #fff;
+    color: var(--ink);
+    font-size: 10.5pt;
+    line-height: 1.45;
+    box-shadow: 6px 6px 0 var(--orange);
+  }
+  .cv-sheet section {
+    margin-top: 5mm;
+  }
+  .cv-head {
+    border-bottom: 3px solid #f7b500;
+    padding-bottom: 3mm;
+  }
+  .cv-name {
+    font-family: var(--font-display);
+    font-size: 26pt;
+    line-height: 1;
+  }
+  .cv-tagline {
+    margin-top: 1.5mm;
+    font-family: var(--font-mono);
+    font-size: 9pt;
+  }
+  .cv-status {
+    margin-top: 1mm;
+    font-size: 9.5pt;
+    color: var(--soft);
+  }
+  .cv-h {
+    font-family: var(--font-display);
+    font-size: 13pt;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid #c9c3b3;
+    margin-bottom: 2mm;
+    break-after: avoid;
+  }
+  .cv-item {
+    margin-bottom: 2.5mm;
+    break-inside: avoid;
+  }
+  .cv-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 6mm;
+  }
+  .cv-row > span:last-child {
+    white-space: nowrap;
+    color: var(--soft);
+  }
+  .cv-small {
+    font-size: 9pt;
+    color: var(--soft);
+  }
+  .cv-list {
+    margin: 0.5mm 0 0 4mm;
+    list-style: square;
+    font-size: 9.5pt;
+  }
+  .cv-kv {
+    display: grid;
+    grid-template-columns: 34mm 1fr;
+    gap: 0.5mm 4mm;
+  }
+  .cv-kv dt {
+    color: var(--soft);
+  }
+  .cv-sheet strong {
+    font-weight: 500;
+  }
+  /* the sheet is always ink on paper, whatever the site theme */
+  .cv-sheet strong,
+  .cv-sheet code,
+  .cv-sheet a,
+  .cv-sheet .text-fg,
+  .cv-sheet .text-accent-ink {
+    color: var(--ink);
+  }
+  .cv-foot {
+    margin-top: 6mm;
+    font-family: var(--font-mono);
+    font-size: 7.5pt;
+    color: var(--soft);
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm 13mm;
+  }
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .no-print,
+  .skip-link,
+  dialog,
+  .boot,
+  [data-todo] {
+    display: none !important;
+  }
+  .cv-sheet {
+    max-width: none;
+    padding: 0;
+    box-shadow: none;
+    font-size: 10pt;
+  }
+  .cv-sheet a {
+    color: inherit;
+    text-decoration: none;
+  }
+}

@@ -18,7 +18,8 @@
     "db:studio": "drizzle-kit studio",
     "hash-password": "tsx scripts/hash-password.ts",
     "make:thumbs": "tsx scripts/make-thumbs.ts",
-    "make:duotone": "tsx scripts/make-duotone.ts"
+    "make:duotone": "tsx scripts/make-duotone.ts",
+    "make:icons": "tsx scripts/make-icons.ts"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",

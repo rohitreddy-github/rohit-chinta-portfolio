@@ -12,6 +12,7 @@ import { Projects } from '@/components/projects/Projects';
 import { Research } from '@/components/research/Research';
 import { Footer } from '@/components/site/Footer';
 import { TopBar } from '@/components/site/TopBar';
+import { PersonJsonLd } from '@/components/site/JsonLd';
 import { UBahnMap } from '@/components/ubahn-map/UBahnMap';
 import { RevealObserver } from '@/components/ui/Reveal';
 import { resolveLocale } from '@/lib/locale';
@@ -41,6 +42,7 @@ export default async function Home({ params }: PageProps<'/[locale]'>) {
       </main>
       <Footer />
       <RevealObserver />
+      <PersonJsonLd locale={locale} />
     </>
   );
 }
