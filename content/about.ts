@@ -17,8 +17,8 @@ export const about = aboutSchema.parse({
     },
   ],
   whyGermany: {
-    en: 'Germany’s universities combine rigorous theory with research that ends up in real hardware — exactly the bridge my work sits on. I want a master’s where distributed systems, edge AI and machine learning are taught by people who publish in them, and where I can join a research group early. I’m preparing seriously: IELTS 7.5, dMAT 281/400, and German at A2 because I intend to live there, not just study there.',
-    de: 'Deutsche Universitäten verbinden strenge Theorie mit Forschung, die am Ende in echter Hardware landet – genau die Brücke, auf der meine Arbeit steht. Ich suche ein Masterstudium, in dem verteilte Systeme, Edge AI und Machine Learning von Menschen gelehrt werden, die selbst darin publizieren, und in dem ich früh einer Forschungsgruppe beitreten kann. Ich bereite mich ernsthaft vor: IELTS 7.5, dMAT 281/400 und Deutsch auf A2-Niveau – weil ich dort leben möchte, nicht nur studieren.',
+    en: 'Germany’s universities combine rigorous theory with research that ends up in real hardware — exactly the bridge my work sits on. I want a master’s where distributed systems, edge AI and machine learning are taught by people who publish in them, and where I can join a research group early. I’m preparing seriously: IELTS 7.5, dMAT 281/400, and German at A2.',
+    de: 'Deutsche Universitäten verbinden strenge Theorie mit Forschung, die am Ende in echter Hardware landet – genau die Brücke, auf der meine Arbeit steht. Ich suche ein Masterstudium, in dem verteilte Systeme, Edge AI und Machine Learning von Menschen gelehrt werden, die selbst darin publizieren, und in dem ich früh einer Forschungsgruppe beitreten kann. Ich bereite mich ernsthaft vor: IELTS 7.5, dMAT 281/400 und Deutsch auf A2-Niveau.',
   },
   photoCaption: {
     en: 'Fig. 01 — R. N. R. Chinta · B.Tech CSE, SRM University-AP',
