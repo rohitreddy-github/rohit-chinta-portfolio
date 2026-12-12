@@ -1,0 +1,7 @@
+.next
+node_modules
+drizzle
+public
+package-lock.json
+portfolio_assets
+PORTFOLIO_SPEC.md
