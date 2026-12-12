@@ -8,6 +8,9 @@ import { resolveLocale } from '@/lib/locale';
 import { ThemeScript } from '@/components/theme/ThemeScript';
 import { Terminal } from '@/components/terminal/Terminal';
 import { contactTokens } from '@/lib/site';
+import { PageAnalytics } from '@/components/site/Analytics';
+import { Analytics } from '@vercel/analytics/next';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -31,7 +34,10 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
         <NextIntlClientProvider>
           {children}
           <Terminal emailToken={contactTokens().email} />
+          <PageAnalytics />
         </NextIntlClientProvider>
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

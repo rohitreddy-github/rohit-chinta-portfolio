@@ -1,6 +1,6 @@
 'use client';
 
-import { useActionState, useEffect, useRef } from 'react';
+import { startTransition, useActionState, useEffect, useRef } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { CONTACT_ROLES, type ContactField, type ContactState } from '@/lib/contact/schema';
 import { PREFILL_EVENT } from '@/components/research/PreprintButton';
@@ -20,11 +20,11 @@ export function ContactForm({ action }: { action: Action }) {
   const locale = useLocale();
   const [state, formAction, pending] = useActionState(action, { status: 'idle' } as ContactState);
   const subjectRef = useRef<HTMLInputElement>(null);
-  const startedRef = useRef<HTMLInputElement>(null);
+  const mountedAt = useRef(0);
   const formRef = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
-    if (startedRef.current) startedRef.current.value = String(Date.now());
+    mountedAt.current = Date.now();
     const setSubject = (v: string) => {
       if (subjectRef.current) subjectRef.current.value = v.slice(0, 150);
     };
@@ -59,12 +59,18 @@ export function ContactForm({ action }: { action: Action }) {
     <form
       ref={formRef}
       action={formAction}
-      noValidate={false}
+      onSubmit={(e) => {
+        // Keep the user's input on errors: React would otherwise auto-reset the form after the action.
+        // The `action` attribute still handles submissions before hydration / without JS.
+        e.preventDefault();
+        const data = new FormData(e.currentTarget);
+        data.set('startedAt', String(mountedAt.current));
+        startTransition(() => formAction(data));
+      }}
       className="space-y-4"
       aria-describedby="cf-status"
     >
       <input type="hidden" name="locale" value={locale} />
-      <input ref={startedRef} type="hidden" name="startedAt" defaultValue="" />
       {/* honeypot: hidden from humans and assistive tech */}
       <div className="hp" aria-hidden="true">
         <label htmlFor="cf-website">{t('honeypot')}</label>
