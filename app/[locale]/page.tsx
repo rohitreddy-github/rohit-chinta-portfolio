@@ -1,8 +1,46 @@
 import { getTranslations } from 'next-intl/server';
+import { submitContact } from '@/app/actions/contact';
+import { About } from '@/components/about/About';
+import { Academics } from '@/components/academics/Academics';
+import { BootSequence } from '@/components/boot/BootSequence';
+import { Certifications } from '@/components/certs/Certifications';
+import { Contact } from '@/components/contact/Contact';
+import { Hero } from '@/components/hero/Hero';
+import { HudStrip } from '@/components/hud/HudStrip';
+import { Inventory } from '@/components/inventory/Inventory';
+import { Projects } from '@/components/projects/Projects';
+import { Research } from '@/components/research/Research';
+import { Footer } from '@/components/site/Footer';
+import { TopBar } from '@/components/site/TopBar';
+import { UBahnMap } from '@/components/ubahn-map/UBahnMap';
+import { RevealObserver } from '@/components/ui/Reveal';
 import { resolveLocale } from '@/lib/locale';
 
 export default async function Home({ params }: PageProps<'/[locale]'>) {
   const locale = await resolveLocale(params);
-  const t = await getTranslations({ locale, namespace: 'Meta' });
-  return <main className="wrap py-20 font-mono">{t('title')}</main>;
+  const tb = await getTranslations({ locale, namespace: 'Boot' });
+
+  return (
+    <>
+      <BootSequence
+        lines={[tb('line1'), tb('line2'), tb('line3'), tb('line4')]}
+        skipLabel={tb('skip')}
+      />
+      <TopBar />
+      <main id="main" tabIndex={-1} className="outline-none">
+        <Hero />
+        <HudStrip />
+        <About />
+        <Research />
+        <Projects />
+        <UBahnMap />
+        <Inventory />
+        <Academics />
+        <Certifications />
+        <Contact action={submitContact} />
+      </main>
+      <Footer />
+      <RevealObserver />
+    </>
+  );
 }

@@ -524,3 +524,256 @@
     }
   }
 }
+
+/* ---------- Boot overlay (§3.5) ---------- */
+@layer components {
+  .boot {
+    display: none;
+  }
+  html[data-boot] .boot {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    display: flex;
+    align-items: center;
+    background: var(--bg);
+    color: var(--fg);
+    transition: opacity 200ms ease-out;
+  }
+  html[data-boot='out'] .boot {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+/* ---------- Portrait: duotone → colour on hover/focus ---------- */
+@layer components {
+  .portrait-color {
+    opacity: 0;
+    transition: opacity 220ms steps(4);
+  }
+  .portrait:hover .portrait-color,
+  .portrait :focus-visible .portrait-color,
+  .portrait [tabindex]:focus .portrait-color {
+    opacity: 1;
+  }
+}
+
+/* ---------- UAV illustration: two rare hops, once, when revealed ---------- */
+@layer components {
+  .uav-drone {
+    transform: translate(22px, 22px);
+  }
+  .is-visible .uav-drone {
+    animation: uav-hop 3.2s steps(1, end) 300ms 1 forwards;
+  }
+  @keyframes uav-hop {
+    0% {
+      transform: translate(22px, 22px);
+    }
+    45% {
+      transform: translate(66px, 0px);
+    }
+    80%,
+    100% {
+      transform: translate(88px, 44px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .is-visible .uav-drone {
+      animation: none;
+    }
+  }
+}
+
+@layer components {
+  .arch .arch-close,
+  .arch[open] .arch-open {
+    display: none;
+  }
+  .arch[open] .arch-close {
+    display: inline;
+  }
+}
+
+/* ---------- U-Bahn line map (§9.1) ---------- */
+@layer components {
+  .ubahn-list {
+    display: grid;
+  }
+  /* mobile / tablet: vertical line with station rings */
+  .ubahn-stop {
+    position: relative;
+    padding: 0 0 1.4rem 2rem;
+    border-left: 5px solid var(--track);
+  }
+  .ubahn-stop::before {
+    content: '';
+    position: absolute;
+    left: -12px;
+    top: 0.2rem;
+    width: 19px;
+    height: 19px;
+    background: var(--bg);
+    border: 4px solid var(--track);
+    border-radius: 50%;
+  }
+  .ubahn-stop[data-line='terminus']::before {
+    width: 25px;
+    height: 25px;
+    left: -15px;
+    border-width: 5px;
+  }
+  .ubahn-stop-next {
+    border-left-style: dotted;
+  }
+  .ubahn-stop-next::before {
+    display: none;
+  }
+  .ubahn-stop details[open] .ubahn-more {
+    visibility: hidden;
+  }
+  .ubahn-stop summary:hover > span:nth-child(2) {
+    color: var(--accent-ink);
+  }
+
+  /* desktop: labels sit in 9 columns under the SVG map */
+  @media (min-width: 1024px) {
+    .ubahn-list {
+      grid-template-columns: repeat(9, minmax(0, 1fr));
+      margin-top: 0.75rem;
+    }
+    .ubahn-stop {
+      border-left: 0;
+      border-top: 3px solid var(--track);
+      padding: 0.75rem 0.6rem 0 0.25rem;
+    }
+    .ubahn-stop::before {
+      display: none;
+    }
+    .ubahn-stop-next {
+      border-top-style: dotted;
+    }
+  }
+
+  /* line draws itself when scrolled into view */
+  .js .ubahn-line {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 1.4s cubic-bezier(0.6, 0, 0.2, 1);
+  }
+  .js .is-visible .ubahn-line {
+    stroke-dashoffset: 0;
+  }
+  .js .ubahn-next {
+    opacity: 0;
+    transition: opacity 400ms 1.3s;
+  }
+  .js .is-visible .ubahn-next {
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .js .ubahn-line {
+      stroke-dashoffset: 0;
+    }
+    .js .ubahn-next {
+      opacity: 1;
+    }
+  }
+}
+
+/* ---------- Inventory slots (§9.2) ---------- */
+@layer components {
+  .slot {
+    display: flex;
+    width: 100%;
+    min-height: 64px;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.6rem 0.7rem;
+    background: var(--bg-raised);
+    border: 1px solid var(--line);
+    box-shadow: inset 0 0 0 2px var(--bg);
+    cursor: help;
+    text-align: left;
+    color: var(--fg);
+    transition:
+      border-color 100ms,
+      box-shadow 100ms;
+  }
+  .slot:hover,
+  .slot:focus-visible {
+    border-color: var(--yellow);
+    box-shadow:
+      inset 0 0 0 2px var(--bg),
+      3px 3px 0 var(--orange);
+  }
+  .slot-tip {
+    position: absolute;
+    left: 0;
+    bottom: calc(100% + 6px);
+    z-index: 10;
+    min-width: 100%;
+    max-width: 260px;
+    width: max-content;
+    padding: 0.35rem 0.55rem;
+    background: var(--fg);
+    color: var(--bg);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.35;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 100ms;
+    pointer-events: none;
+  }
+  .slot-wrap:hover .slot-tip,
+  .slot-wrap:focus-within .slot-tip {
+    visibility: visible;
+    opacity: 1;
+  }
+}
+
+/* ---------- Form fields ---------- */
+@layer components {
+  .label {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-family: var(--font-pixel);
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+  }
+  .field {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: 0.55rem 0.7rem;
+    background: var(--bg);
+    color: var(--fg);
+    border: 1px solid var(--fg-muted);
+    font: inherit;
+    font-size: 1rem;
+  }
+  textarea.field {
+    resize: vertical;
+    min-height: 9rem;
+  }
+  .field:focus {
+    outline: 2px solid var(--yellow);
+    outline-offset: 0;
+    border-color: var(--yellow);
+  }
+  .field-invalid {
+    border-color: var(--orange-ink);
+  }
+  .hp {
+    position: absolute !important;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+}
