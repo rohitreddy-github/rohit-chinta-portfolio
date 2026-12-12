@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { getTranslations } from 'next-intl/server';
 import { submitContact } from '@/app/actions/contact';
 import { About } from '@/components/about/About';
@@ -31,14 +32,32 @@ export default async function Home({ params }: PageProps<'/[locale]'>) {
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
         <HudStrip />
-        <About />
-        <Research />
-        <Projects />
-        <UBahnMap />
-        <Inventory />
-        <Academics />
-        <Certifications />
-        <Contact action={submitContact} />
+        {/* Suspense boundaries let React hydrate each stage as a separate, interruptible unit
+            (shorter main-thread tasks); everything is still server-rendered HTML. */}
+        <Suspense>
+          <About />
+        </Suspense>
+        <Suspense>
+          <Research />
+        </Suspense>
+        <Suspense>
+          <Projects />
+        </Suspense>
+        <Suspense>
+          <UBahnMap />
+        </Suspense>
+        <Suspense>
+          <Inventory />
+        </Suspense>
+        <Suspense>
+          <Academics />
+        </Suspense>
+        <Suspense>
+          <Certifications />
+        </Suspense>
+        <Suspense>
+          <Contact action={submitContact} />
+        </Suspense>
       </main>
       <Footer />
       <RevealObserver />

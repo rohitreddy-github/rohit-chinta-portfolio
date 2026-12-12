@@ -13,10 +13,6 @@ export async function submitContact(_prev: ContactState, data: FormData): Promis
   const h = await headers();
   const ip = clientIp(h);
   const db = getDb();
-  if (!db && process.env.NODE_ENV === 'production') {
-    console.error('[contact] DATABASE_URL is not set');
-    return { status: 'error', code: 'generic' };
-  }
   const ipHash = hashIp(ip);
 
   const result = await processContact(data, {
@@ -25,6 +21,8 @@ export async function submitContact(_prev: ContactState, data: FormData): Promis
     now: Date.now(),
     save: async (input) => {
       if (!db) {
+        // Validation errors are still reported first; a missing DB only fails the final step.
+        if (process.env.NODE_ENV === 'production') throw new Error('DATABASE_URL is not set');
         console.warn('[contact] no DATABASE_URL: message not stored (dev).');
         return;
       }

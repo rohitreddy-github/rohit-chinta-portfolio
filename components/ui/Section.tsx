@@ -14,7 +14,11 @@ export function Section({
   className?: string;
 }) {
   return (
-    <section id={id} aria-labelledby={labelledBy} className={cn('py-20 md:py-28', className)}>
+    <section
+      id={id}
+      aria-labelledby={labelledBy}
+      className={cn('stage-section py-20 md:py-28', className)}
+    >
       <div className="wrap">
         <div className="xh-frame pt-12 md:pt-16">
           <span className="xh xh-tl" aria-hidden="true" />

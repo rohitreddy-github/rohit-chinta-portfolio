@@ -936,3 +936,16 @@
     text-decoration: none;
   }
 }
+
+/* ---------- Performance: skip layout/paint of off-screen stages ---------- */
+@layer components {
+  .stage-section {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 1400px;
+  }
+  @media print {
+    .stage-section {
+      content-visibility: visible;
+    }
+  }
+}

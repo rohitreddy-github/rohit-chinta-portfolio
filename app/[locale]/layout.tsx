@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { NextIntlClientProvider } from 'next-intl';
-import { getTranslations } from 'next-intl/server';
+import { getMessages, getTranslations } from 'next-intl/server';
 import '../globals.css';
 import { routing } from '@/i18n/routing';
 import { fontVariables } from '@/lib/fonts';
@@ -51,6 +51,9 @@ export const viewport: Viewport = {
 
 export default async function LocaleLayout({ children, params }: LayoutProps<'/[locale]'>) {
   const locale = await resolveLocale(params);
+  // Only the namespaces used by client components are sent to the browser.
+  const all = await getMessages();
+  const messages = { Nav: all.Nav, Contact: all.Contact, Terminal: all.Terminal };
 
   return (
     <html lang={locale} data-theme="dark" className={fontVariables} suppressHydrationWarning>
@@ -58,7 +61,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
         <ThemeScript />
       </head>
       <body>
-        <NextIntlClientProvider>
+        <NextIntlClientProvider messages={messages}>
           {children}
           <Terminal emailToken={contactTokens().email} />
           <PageAnalytics />

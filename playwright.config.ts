@@ -11,7 +11,13 @@ export default defineConfig({
     baseURL: `http://localhost:${PORT}`,
     trace: 'retain-on-failure',
   },
-  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
+  projects: [
+    {
+      name: 'chromium',
+      // PW_CHANNEL=chrome uses the installed Chrome instead of the bundled browser
+      use: { ...devices['Desktop Chrome'], channel: process.env.PW_CHANNEL || undefined },
+    },
+  ],
   webServer: {
     command: `npm run start -- -p ${PORT}`,
     port: PORT,
