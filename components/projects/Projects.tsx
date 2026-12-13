@@ -20,7 +20,7 @@ export function Projects() {
         {projects.map((p, i) => (
           <li
             key={p.slug}
-            className="col-span-12 lg:col-span-6"
+            className="col-span-12 lg:col-span-6 lg:row-span-7 lg:grid lg:grid-rows-subgrid lg:gap-y-0"
             data-reveal
             style={{ ['--reveal-i' as string]: i % 2 }}
           >

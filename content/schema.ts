@@ -78,6 +78,17 @@ export const projectSchema = z.object({
   status: l10n.optional(),
   hook: l10n.optional(),
   diagram: z.string().optional(),
+  screenshots: z
+    .array(
+      z.object({
+        src: z.string().regex(/^\/img\/projects\/[a-z0-9-]+\.webp$/),
+        width: z.number().int().positive(),
+        height: z.number().int().positive(),
+        alt: l10n,
+        caption: l10n,
+      }),
+    )
+    .optional(),
 });
 
 export const stationSchema = z.object({

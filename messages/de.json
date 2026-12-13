@@ -103,6 +103,8 @@
     "repo": "Repo ↗",
     "architecture": "Architektur",
     "hideArchitecture": "Architektur ausblenden",
+    "screenshots": "Screenshots",
+    "hideScreenshots": "Screenshots ausblenden",
     "archiveCmd": "ls ~/archive",
     "archiveText": "mehr auf GitHub ↗",
     "storyHook": "Story"

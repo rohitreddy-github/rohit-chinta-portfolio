@@ -747,6 +747,25 @@
     transition: opacity 100ms;
     pointer-events: none;
   }
+  /* last column (2 / 3 / 4 columns, see Inventory.tsx): open to the left to stay on screen */
+  @media (width < 40rem) {
+    .slot-wrap:nth-child(2n) .slot-tip {
+      right: 0;
+      left: auto;
+    }
+  }
+  @media (40rem <= width < 64rem) {
+    .slot-wrap:nth-child(3n) .slot-tip {
+      right: 0;
+      left: auto;
+    }
+  }
+  @media (width >= 64rem) {
+    .slot-wrap:nth-child(4n) .slot-tip {
+      right: 0;
+      left: auto;
+    }
+  }
   .slot-wrap:hover .slot-tip,
   .slot-wrap:focus-within .slot-tip {
     visibility: visible;
@@ -911,20 +930,21 @@
   .cv-sheet strong {
     font-weight: 500;
   }
-  /* the sheet is always ink on paper, whatever the site theme */
-  .cv-sheet strong,
-  .cv-sheet code,
-  .cv-sheet a,
-  .cv-sheet .text-fg,
-  .cv-sheet .text-accent-ink {
-    color: var(--ink);
-  }
   .cv-foot {
     margin-top: 6mm;
     font-family: var(--font-mono);
     font-size: 7.5pt;
     color: var(--soft);
   }
+}
+/* The sheet is always ink on paper, whatever the site theme. Unlayered on purpose: inside
+   @layer components it would lose to the text-fg / text-accent-ink utilities. */
+.cv-sheet strong,
+.cv-sheet code,
+.cv-sheet a,
+.cv-sheet .text-fg,
+.cv-sheet .text-accent-ink {
+  color: var(--ink);
 }
 
 @media print {

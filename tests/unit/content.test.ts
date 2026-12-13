@@ -15,7 +15,7 @@ function collectL10n(value: unknown, path = '', out: Array<[string, unknown]> = 
 describe('content layer', () => {
   it('parses with zod (import would throw otherwise)', () => {
     expect(content.research).toHaveLength(3);
-    expect(content.projects).toHaveLength(3);
+    expect(content.projects).toHaveLength(4);
     expect(content.certifications).toHaveLength(4);
     expect(content.stations.length).toBeGreaterThanOrEqual(5);
   });
@@ -39,7 +39,12 @@ describe('content layer', () => {
   });
 
   it('keeps projects in order', () => {
-    expect(content.projects.map((p) => p.slug)).toEqual(['sentinel', 'estimate', 'event-approval']);
+    expect(content.projects.map((p) => p.slug)).toEqual([
+      'k8s-observability',
+      'sentinel',
+      'estimate',
+      'event-approval',
+    ]);
   });
 
   it('never presents Rohit as SailmCalm lead author', () => {

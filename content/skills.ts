@@ -33,7 +33,7 @@ export const inventory = z.array(inventoryGroupSchema).parse([
     label: { en: 'Infra / DevOps', de: 'Infrastruktur / DevOps' },
     items: [
       { name: 'Docker', level: 3 },
-      { name: 'Kubernetes', level: 3 },
+      { name: 'Kubernetes', level: 3, aliases: ['Kubernetes (AKS)'] },
       { name: 'GitHub Actions' },
       { name: 'Git' },
       { name: 'AWS', level: 2 },
