@@ -8,46 +8,42 @@ export const projects = z.array(projectSchema).parse([
     dir: 'k8s-observability-slo',
     code: 'PRJ-01',
     title: 'Kubernetes Observability Stack with SLO-Based Alerting on Azure AKS',
-    subtitle: { en: 'Personal project', de: 'Persönliches Projekt' },
+    subtitle: {
+      en: 'SLO Engineering, Burn-Rate Alerting and Fault Injection',
+      de: 'SLO-Engineering, Burn-Rate-Alerting und Fault Injection',
+    },
     featured: true,
     repo: 'https://github.com/rohitreddy-github/Kubernetes-Observability-Stack-with-SLO-Based-Alerting-Azure-AKS',
     problem: {
-      en: 'An instrumented FastAPI and PostgreSQL service on Azure Kubernetes Service, monitored with Prometheus, Grafana and Alertmanager, with SLO-based burn-rate alerts to Slack, then load-tested and deliberately broken to measure how the alerts behave.',
-      de: 'Ein instrumentierter Service mit FastAPI und PostgreSQL auf Azure Kubernetes Service, überwacht mit Prometheus, Grafana und Alertmanager, mit SLO-basierten Burn-Rate-Alarmen an Slack – anschließend unter Last getestet und gezielt gestört, um das Verhalten der Alarme zu messen.',
+      en: 'SLO-driven observability for a FastAPI and PostgreSQL service on Azure Kubernetes Service (AKS): page on how fast the error budget burns, not only on how busy a machine is.',
+      de: 'SLO-basierte Observability für einen Service mit FastAPI und PostgreSQL auf Azure Kubernetes Service (AKS): Alarmiert wird danach, wie schnell das Error Budget verbraucht wird, nicht nur nach der Auslastung der Maschinen.',
     },
     built: [
       {
-        en: 'My own FastAPI service with hand-written Prometheus metrics and built-in fault injection, deployed with Terraform and Helm.',
-        de: 'Ein eigener FastAPI-Service mit selbst geschriebenen Prometheus-Metriken und eingebauter Fault Injection, bereitgestellt mit Terraform und Helm.',
+        en: 'Provisioned a 2-node **Azure AKS** cluster (Azure CNI Overlay), VNet and container registry with Terraform. Deployed the API and kube-prometheus-stack with Helm, using pod anti-affinity, a PodDisruptionBudget and non-root, read-only API containers.',
+        de: 'Einen **Azure-AKS**-Cluster mit 2 Nodes (Azure CNI Overlay), VNet und Container Registry mit Terraform bereitgestellt. API und kube-prometheus-stack mit Helm deployt, mit Pod-Anti-Affinity, PodDisruptionBudget und API-Containern ohne Root-Rechte und mit schreibgeschütztem Dateisystem.',
       },
       {
-        en: 'SLO targets of 99.5% availability and 99% of requests under 300 ms, with multi-window burn-rate alerts. 13 alert and 12 recording rules, unit-tested with promtool, and a runbook section for each alert.',
-        de: 'SLO-Ziele: 99,5 % Verfügbarkeit und 99 % der Anfragen unter 300 ms, mit Multi-Window-Burn-Rate-Alarmen. 13 Alarmregeln und 12 Recording Rules, mit promtool getestet, und ein Runbook-Abschnitt zu jedem Alarm.',
+        en: 'Instrumented rate, error and duration metrics with a histogram bucket on the 300 ms SLO boundary. Multi-window burn-rate alerts (14.4× page, 6× ticket) for **99.5% availability** and **99% of requests under 300 ms**, routed to Slack via Alertmanager; 13 alert and 12 recording rules, unit-tested with promtool.',
+        de: 'Metriken für Rate, Fehler und Dauer instrumentiert, mit einem Histogramm-Bucket genau an der 300-ms-SLO-Grenze. Multi-Window-Burn-Rate-Alarme (14,4× Page, 6× Ticket) für **99,5 % Verfügbarkeit** und **99 % der Anfragen unter 300 ms**, über Alertmanager an Slack; 13 Alarmregeln und 12 Recording Rules, mit promtool getestet.',
       },
       {
-        en: 'Held 700 requests/s on two pods with 0.5 CPU each; at 800 the CPU quota broke the 300\u00a0ms SLO. Alerts fired after 93\u00a0s (API outage), 82\u00a0s (database outage) and 191\u00a0s (50% errors); both API pods killed, recovered in 5\u00a0s.',
-        de: '700 Anfragen/s auf zwei Pods mit je 0,5 CPU gehalten; bei 800 wurde das 300-ms-SLO wegen des CPU-Limits verfehlt. Alarm nach 93\u00a0s (API-Ausfall), 82\u00a0s (Datenbankausfall) und 191\u00a0s (50 % Fehler); beendete API-Pods waren nach 5\u00a0s ersetzt.',
-      },
-      {
-        en: 'Finding: the error-rate alert **did not fire** during a full database outage, because readiness checks had removed the pods from traffic and no more errors were counted. Fix proposed.',
-        de: 'Erkenntnis: Der Fehlerraten-Alarm löste bei einem vollständigen Datenbankausfall **nicht aus**, weil die Readiness-Checks die Pods aus dem Traffic genommen hatten und keine Fehler mehr gezählt wurden. Lösung vorgeschlagen.',
+        en: 'Sustained 700 requests/s in k6 load tests on two 0.5-CPU pods. Scripted fault injection on AKS measured alert latency: API outage 93\u00a0s, database outage 82\u00a0s, 50% error rate 191\u00a0s.',
+        de: 'In k6-Lasttests 700 Anfragen/s auf zwei Pods mit je 0,5 CPU gehalten. Skriptgesteuerte Fault Injection auf AKS maß die Zeit bis zum Alarm: API-Ausfall 93\u00a0s, Datenbankausfall 82\u00a0s, 50 % Fehlerrate 191\u00a0s.',
       },
     ],
     numbers: [
       {
         value: '700 req/s',
-        label: { en: 'at 146 ms p99 (load test)', de: 'bei 146 ms p99 (Lasttest)' },
+        label: { en: 'at 146 ms p99 latency', de: 'bei 146 ms p99-Latenz' },
       },
       {
         value: '93 s',
-        label: { en: 'to alert on an API outage', de: 'bis zum Alarm bei API-Ausfall' },
+        label: { en: 'to detect an API outage', de: 'bis zur Erkennung eines API-Ausfalls' },
       },
       {
-        value: '$1.00–1.25',
-        label: {
-          en: 'estimated total cost (bill pending)',
-          de: 'geschätzte Gesamtkosten (Rechnung ausstehend)',
-        },
+        value: '5 s',
+        label: { en: 'recovery after killing both pods', de: 'Erholung nach Ausfall beider Pods' },
       },
     ],
     stack: [
@@ -64,7 +60,7 @@ export const projects = z.array(projectSchema).parse([
       'Azure',
       'Bash',
     ],
-    diagram: `Azure · Terraform: resource group, network, AKS, registry
+    diagram: `Azure AKS · Terraform: VNet, 2-node cluster, registry
 
 [ container registry ]
           │  image
@@ -79,8 +75,7 @@ export const projects = z.array(projectSchema).parse([
                             ▼
                     [ Alertmanager ] ──▶ Slack: PAGE / TICKET
 
-Helm: app chart + monitoring stack
-(cluster destroyed after the tests)`,
+Helm: app chart + kube-prometheus-stack`,
     screenshots: [
       {
         src: '/img/projects/k8s-grafana-aks-errors-and-latency.webp',

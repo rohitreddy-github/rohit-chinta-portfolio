@@ -4,7 +4,6 @@ import { RichText } from '@/components/ui/RichText';
 import { Section } from '@/components/ui/Section';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { Prompt, TerminalWindow } from '@/components/ui/TerminalWindow';
-import { Portrait } from './Portrait';
 
 export function About() {
   const locale = useLocale() as 'en' | 'de';
@@ -21,12 +20,14 @@ export function About() {
         comment={ts('about.comment')}
       />
       <div className="grid-12">
-        <div className="col-span-12 space-y-5 text-lg md:col-span-7" data-reveal>
-          {about.about.map((p, i) => (
-            <p key={i}>
-              <RichText text={p[locale]} />
-            </p>
-          ))}
+        <div className="col-span-12 space-y-5 text-lg" data-reveal>
+          <div className="grid gap-x-12 gap-y-5 lg:grid-cols-2">
+            {about.about.map((p, i) => (
+              <p key={i}>
+                <RichText text={p[locale]} />
+              </p>
+            ))}
+          </div>
           <dl className="border-line grid grid-cols-1 gap-x-6 gap-y-3 border-t pt-5 text-base sm:grid-cols-3">
             <div>
               <dt className="text-hud text-muted">{t('location')}</dt>
@@ -45,14 +46,6 @@ export function About() {
             <span className="text-hud text-muted mr-3">{t('hobbies')}</span>
             {about.hobbies[locale]}
           </p>
-        </div>
-
-        {/* asymmetric: photo offset to columns 9–12 with a museum-label caption */}
-        <div
-          className="col-span-10 col-start-2 sm:col-span-6 sm:col-start-4 md:col-span-4 md:col-start-9"
-          data-reveal
-        >
-          <Portrait alt={about.photoAlt[locale]} caption={about.photoCaption[locale]} />
         </div>
 
         <div

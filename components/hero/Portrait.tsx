@@ -9,9 +9,9 @@ export function Portrait({ alt, caption }: { alt: string; caption: string }) {
         <Image
           src={color}
           alt={alt}
-          sizes="(min-width: 768px) 300px, 80vw"
+          sizes="(min-width: 1024px) 290px, (min-width: 768px) 230px, 180px"
           className="block aspect-[4/5] h-full w-full object-cover"
-          priority={false}
+          loading="eager"
         />
       </div>
       <figcaption className="border-yellow text-muted mt-3 border-l-2 pl-3 font-mono text-xs leading-relaxed">

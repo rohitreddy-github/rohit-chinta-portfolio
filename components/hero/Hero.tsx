@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/Button';
 import { Prompt } from '@/components/ui/TerminalWindow';
 import { TerminalLink } from '@/components/site/TerminalButton';
 import { DecodeText } from './DecodeText';
+import { Portrait } from './Portrait';
 
 export function Hero() {
   const locale = useLocale() as 'en' | 'de';
@@ -16,23 +17,26 @@ export function Hero() {
     <section aria-labelledby="hero-title" className="relative overflow-hidden">
       <div className="scanlines" aria-hidden="true" />
       <div className="wrap grid-12 relative pt-14 pb-16 md:pt-24 md:pb-24">
-        <div className="text-muted col-span-12 font-mono text-sm lg:col-span-10">
-          <Prompt cmd={t('whoami')} />
+        <div className="col-span-12 space-y-6 md:col-span-8">
+          <div className="text-muted font-mono text-sm">
+            <Prompt cmd={t('whoami')} />
+          </div>
+
+          <h1 id="hero-title" className="text-display">
+            <span className="sr-only">{profile.name}</span>
+            <DecodeText text={line1} className="block" />
+            <DecodeText text={line2} className="text-yellow block" />
+          </h1>
+
+          <p className="text-accent-ink font-mono text-sm">{profile.tagline[locale]}</p>
+
+          <p className="max-w-[40ch] text-xl leading-snug md:text-2xl">{about.heroSub[locale]}</p>
         </div>
 
-        <h1 id="hero-title" className="text-display col-span-12 lg:col-span-11">
-          <span className="sr-only">{profile.name}</span>
-          <DecodeText text={line1} className="block" />
-          <DecodeText text={line2} className="text-yellow block" />
-        </h1>
-
-        <p className="text-accent-ink col-span-12 font-mono text-sm md:col-span-8">
-          {profile.tagline[locale]}
-        </p>
-
-        <p className="col-span-12 max-w-[40ch] text-xl leading-snug md:col-span-8 md:col-start-1 md:text-2xl">
-          {about.heroSub[locale]}
-        </p>
+        {/* photo: beside the intro from md up, below it on phones */}
+        <div className="col-span-12 w-full max-w-[180px] md:col-span-4 md:max-w-[290px] md:self-center md:justify-self-end">
+          <Portrait alt={about.photoAlt[locale]} caption={about.photoCaption[locale]} />
+        </div>
 
         {/* availability banner */}
         <p className="border-orange bg-raised col-span-12 flex flex-wrap items-start gap-3 border-l-4 px-4 py-3 md:col-span-9">
