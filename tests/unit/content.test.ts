@@ -15,7 +15,7 @@ function collectL10n(value: unknown, path = '', out: Array<[string, unknown]> = 
 describe('content layer', () => {
   it('parses with zod (import would throw otherwise)', () => {
     expect(content.research).toHaveLength(3);
-    expect(content.projects).toHaveLength(4);
+    expect(content.projects).toHaveLength(5);
     expect(content.certifications).toHaveLength(4);
     expect(content.stations.length).toBeGreaterThanOrEqual(5);
   });
@@ -41,9 +41,10 @@ describe('content layer', () => {
   it('keeps projects in order', () => {
     expect(content.projects.map((p) => p.slug)).toEqual([
       'k8s-observability',
-      'sentinel',
+      'surgetix',
+      'conote',
+      'researchos',
       'estimate',
-      'event-approval',
     ]);
   });
 
@@ -59,7 +60,7 @@ describe('content layer', () => {
 
   it('derives "used in" from project tags', () => {
     const python = content.inventory[0].items.find((i) => i.name === 'Python')!;
-    expect(content.usedIn(python)).toEqual(expect.arrayContaining(['Sentinel', 'EstiMate']));
+    expect(content.usedIn(python)).toEqual(expect.arrayContaining(['ResearchOS', 'EstiMate']));
   });
 
   it('only uses CV levels 2..4', () => {

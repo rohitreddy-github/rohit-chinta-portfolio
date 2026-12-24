@@ -13,7 +13,7 @@ export const academics = academicsSchema.parse({
         en: 'Aug 2023 – Jun 2027 (expected)',
         de: 'Aug. 2023 – Jun. 2027 (voraussichtlich)',
       },
-      grade: { en: 'CGPA 8.51 / 10 (85.1%)', de: 'CGPA 8,51 / 10 (85,1 %)' },
+      grade: { en: 'CGPA 8.57 / 10 (85.7%)', de: 'CGPA 8,57 / 10 (85,7 %)' },
     },
     {
       title: {

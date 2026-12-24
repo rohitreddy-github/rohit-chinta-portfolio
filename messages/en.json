@@ -1,7 +1,7 @@
 {
   "Meta": {
     "title": "Rohit Nagendra Reddy Chinta — CS · Edge AI · Risk-aware ML",
-    "description": "Portfolio of Rohit Nagendra Reddy Chinta, B.Tech CSE at SRM University-AP: risk-aware ML and edge-AI research, production ML projects, and an application for an English-taught M.Sc. in Germany (WS 2027).",
+    "description": "Portfolio of Rohit Nagendra Reddy Chinta, B.Tech CSE at SRM University-AP: risk-aware ML and edge-AI research, cloud, full-stack and ML projects, and an application for an English-taught M.Sc. in Germany (WS 2027).",
     "ogAlt": "RNRC//OS: Rohit Nagendra Reddy Chinta"
   },
   "Nav": {
@@ -99,8 +99,11 @@
     "hideArchitecture": "hide architecture",
     "screenshots": "screenshots",
     "hideScreenshots": "hide screenshots",
-    "archiveCmd": "ls ~/archive",
-    "archiveText": "more on GitHub ↗",
+    "demo": "live demo ↗",
+    "exploreCmd": "ls ~/repositories",
+    "exploreTitle": "Wanna explore more?",
+    "exploreText": "All my repositories are on GitHub.",
+    "exploreCta": "Browse my repositories ↗",
     "storyHook": "Story"
   },
   "Experience": {
@@ -119,13 +122,13 @@
     "credits": "{n} credits",
     "examMonth": "Exam",
     "upcoming": "Upcoming",
-    "upcomingNote": "S7–S8 · by Jun 2027",
+    "upcomingNote": "by Jun 2027",
     "byJune2027": "by Jun 2027",
     "cgpaLong": "CGPA (cumulative)",
     "sgpaLong": "SGPA (per semester)",
     "semesterShort": "Semester",
     "creditsShort": "Credits",
-    "chartSummary": "Line chart: cumulative CGPA rose every semester, from {from} after semester 1 to {to} after semester {n}. Semesters 7 and 8 will be completed by June 2027."
+    "chartSummary": "Line chart: cumulative CGPA rose every semester, from {from} after semester 1 to {to} after semester {n}. Semester 8 will be completed by June 2027."
   },
   "Skills": {
     "usedIn": "Used in: {list}",

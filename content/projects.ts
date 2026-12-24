@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { projectSchema } from './schema';
 
-// §8: four projects (InsightBoard removed on request). Diagrams only show components named in the spec.
+// Five projects, in the order Rohit chose. Facts and numbers come from each repository's README and code.
 export const projects = z.array(projectSchema).parse([
   {
     slug: 'k8s-observability',
@@ -12,6 +12,7 @@ export const projects = z.array(projectSchema).parse([
       en: 'SLO Engineering, Burn-Rate Alerting and Fault Injection',
       de: 'SLO-Engineering, Burn-Rate-Alerting und Fault Injection',
     },
+    category: { en: 'Cloud DevOps', de: 'Cloud DevOps' },
     featured: true,
     repo: 'https://github.com/rohitreddy-github/Kubernetes-Observability-Stack-with-SLO-Based-Alerting-Azure-AKS',
     problem: {
@@ -110,67 +111,287 @@ Helm: app chart + kube-prometheus-stack`,
     ],
   },
   {
-    slug: 'sentinel',
-    dir: 'sentinel',
+    slug: 'surgetix',
+    dir: 'surgetix',
     code: 'PRJ-02',
-    title: 'Sentinel',
+    title: 'SurgeTix',
     subtitle: {
-      en: 'Production ML for Systematic Trading and Model Compliance',
-      de: 'Produktives ML für systematischen Handel und Modell-Compliance',
+      en: 'Serverless Flash-Sale Ticketing on AWS',
+      de: 'Serverloser Ticketverkauf für Flash-Sales auf AWS',
     },
+    category: { en: 'Cloud DevOps', de: 'Cloud DevOps' },
     featured: false,
-    repo: 'https://github.com/rohitreddy-github/Sentinel-Production-ML-for-Systematic-Trading-Model-Compliance',
+    repo: 'https://github.com/rohitreddy-github/surgetix-aws-serverless-ticket-booking',
     problem: {
-      en: 'Daily directional signals for a 7-ETF universe (QQQ, SPY, GLD, TLT, IWM, XLE, XLF), with explainability and governance fit for a regulated desk.',
-      de: 'Tägliche Richtungssignale für ein Universum aus 7 ETFs (QQQ, SPY, GLD, TLT, IWM, XLE, XLF) – mit Erklärbarkeit und Governance, die den Anforderungen eines regulierten Handelstischs genügen.',
+      en: 'In a flash sale, thousands of people try to buy a few hundred tickets at once. The backend must never oversell, never keep money without issuing a ticket, and never leave tickets stuck on hold.',
+      de: 'Bei einem Flash-Sale wollen Tausende gleichzeitig wenige Hundert Tickets kaufen. Das Backend darf nie zu viele Tickets verkaufen, nie Geld ohne Ticket einbehalten und nie Tickets dauerhaft blockieren.',
     },
     built: [
       {
-        en: 'An end-to-end machine-learning system that predicts daily market direction for seven ETFs, trained with **5-fold walk-forward cross-validation** and per-fold scaling so no future data leaks into training.',
-        de: 'Ein durchgängiges Machine-Learning-System, das die tägliche Marktrichtung von sieben ETFs vorhersagt – trainiert mit **5-facher Walk-Forward-Kreuzvalidierung** und Skalierung pro Fold, damit keine Zukunftsdaten ins Training gelangen.',
+        en: 'Queue-first booking flow: API Gateway and Lambda record the request, SQS absorbs the burst, and a **Step Functions saga** reserves, charges and confirms, with void, refund and release steps when something fails.',
+        de: 'Buchungsablauf mit vorgeschalteter Warteschlange: API Gateway und Lambda erfassen die Anfrage, SQS fängt die Lastspitze ab, und eine **Step-Functions-Saga** reserviert, bucht ab und bestätigt – mit Storno, Erstattung und Freigabe im Fehlerfall.',
       },
       {
-        en: 'SHAP explanation attached to every prediction, JSON-lines audit log, and a champion/challenger model registry.',
-        de: 'SHAP-Erklärung zu jeder Vorhersage, Audit-Log im JSON-Lines-Format und eine Model Registry nach dem Champion/Challenger-Prinzip.',
+        en: '**DynamoDB transactions** with conditional writes prevent overselling, idempotency keys catch repeated requests, and a sweeper releases expired holds every 5 minutes. An automated checker verifies five invariants after each load test.',
+        de: '**DynamoDB-Transaktionen** mit bedingten Schreibvorgängen verhindern Überverkauf, Idempotency Keys fangen wiederholte Anfragen ab, und ein Sweeper gibt abgelaufene Reservierungen alle 5 Minuten frei. Ein automatischer Prüfer kontrolliert nach jedem Lasttest fünf Invarianten.',
       },
       {
-        en: 'PSI drift detection, data-quality gates, and VaR/CVaR/drawdown risk metrics. FastAPI `/predict` with a <200 ms p99 target. Docker Compose services plus a 5-tab Streamlit monitoring dashboard.',
-        de: 'PSI-Drifterkennung, Data-Quality-Gates sowie Risikokennzahlen (VaR, CVaR, Drawdown). FastAPI-Endpunkt `/predict` mit einem p99-Ziel unter 200 ms. Docker-Compose-Services und ein Streamlit-Monitoring-Dashboard mit 5 Tabs.',
+        en: 'Whole stack defined in AWS CDK and deployed by GitHub Actions through OIDC, with no stored AWS keys. Covered by 119 unit and 11 integration tests; payments are simulated.',
+        de: 'Gesamter Stack in AWS CDK definiert und per GitHub Actions über OIDC deployt, ohne gespeicherte AWS-Schlüssel. Abgedeckt durch 119 Unit- und 11 Integrationstests; Zahlungen sind simuliert.',
       },
     ],
     numbers: [
-      { value: '7', label: { en: 'ETFs in the universe', de: 'ETFs im Universum' } },
-      { value: '<200 ms', label: { en: 'p99 latency target', de: 'p99-Latenzziel' } },
+      {
+        value: '500 / 500',
+        label: {
+          en: 'tickets sold in 10,000 requests',
+          de: 'Tickets verkauft bei 10.000 Anfragen',
+        },
+      },
+      {
+        value: '1,020',
+        label: { en: 'duplicate requests, all caught', de: 'doppelte Anfragen, alle erkannt' },
+      },
+      {
+        value: '112 ms',
+        label: {
+          en: 'p95 latency at 5 req/s, no 5xx',
+          de: 'p95-Latenz bei 5 Anfragen/s, keine 5xx',
+        },
+      },
     ],
-    stack: ['Python', 'XGBoost', 'SHAP', 'FastAPI', 'Streamlit', 'Docker', 'C++'],
-    diagram: `[ 7 ETFs: QQQ SPY GLD TLT IWM XLE XLF ]
-          │
-          ▼
-[ data-quality gates ] ──▶ [ features · per-fold scaling ]
-                                     │
-                                     ▼
-              [ XGBoost · 5-fold walk-forward CV ]
-                                     │
-                                     ▼
-          [ model registry: champion / challenger ]
-                                     │
-   client ──▶ [ FastAPI /predict ] ──┼──▶ prediction + SHAP
-                                     ├──▶ JSON-lines audit log
-                                     └──▶ PSI drift · VaR / CVaR / drawdown
-                                                   │
-                                                   ▼
-                                  [ Streamlit dashboard · 5 tabs ]
-   (all services: Docker Compose)`,
+    stack: [
+      'TypeScript',
+      'AWS CDK',
+      'Lambda',
+      'API Gateway',
+      'SQS',
+      'Step Functions',
+      'DynamoDB',
+      'EventBridge',
+      'Cognito',
+      'k6',
+      'GitHub Actions',
+    ],
+    diagram: `[ user / k6 ] ──▶ [ API Gateway + Cognito ]
+                            │
+                            ▼
+                  [ submitBooking Lambda ]
+                            │
+                            ▼
+                       [ SQS + DLQ ]
+                            │  EventBridge Pipe
+                            ▼
+              [ Step Functions: booking saga ]
+        reserve ──▶ pay ──▶ confirm   (or void · refund · release)
+              │                          │
+              ▼                          ▼
+        [ DynamoDB ]               [ EventBridge ]
+              ▲                     │          │
+              │                     ▼          ▼
+   [ hold sweeper · 5 min ]   [ S3 tickets ] [ SES e-mail ]
+
+AWS CDK · GitHub Actions with OIDC`,
+  },
+  {
+    slug: 'conote',
+    dir: 'conote',
+    code: 'PRJ-03',
+    title: 'CoNote',
+    subtitle: {
+      en: 'Real-Time Collaborative Study Notes',
+      de: 'Gemeinsame Lernnotizen in Echtzeit',
+    },
+    category: { en: 'Full-Stack', de: 'Full-Stack' },
+    featured: false,
+    repo: 'https://github.com/rohitreddy-github/CONOTE-Collaborative-Study-Notes',
+    demo: 'https://conote-six.vercel.app',
+    problem: {
+      en: 'Study groups want to write on the same page at the same time, keep writing when the connection drops, and never lose a line.',
+      de: 'Lerngruppen wollen gleichzeitig auf derselben Seite schreiben, auch bei Verbindungsabbruch weiterarbeiten und keine Zeile verlieren.',
+    },
+    built: [
+      {
+        en: 'Own WebSocket sync server on **Yjs CRDTs** with named live cursors. Offline edits are kept in IndexedDB and merge on reconnect without conflicts.',
+        de: 'Eigener WebSocket-Sync-Server auf Basis von **Yjs-CRDTs** mit namentlich gekennzeichneten Live-Cursorn. Offline-Änderungen liegen in IndexedDB und werden beim Wiederverbinden konfliktfrei zusammengeführt.',
+      },
+      {
+        en: 'Two server instances stay in sync through Redis pub/sub. Owner, editor and viewer roles are checked on **every incoming message**, and sockets open with single-use 30-second tickets.',
+        de: 'Zwei Serverinstanzen bleiben über Redis Pub/Sub synchron. Die Rollen Owner, Editor und Viewer werden bei **jeder eingehenden Nachricht** geprüft, und Sockets öffnen sich mit einmalig gültigen 30-Sekunden-Tickets.',
+      },
+      {
+        en: 'Load testing exposed one socket write per update per connection. Batching the fan-out cut p95 latency at 50 editors on one server from 7,659 ms to 78 ms. Also has version history, comments, flashcards and full-text search.',
+        de: 'Lasttests deckten einen Socket-Schreibvorgang pro Update und Verbindung auf. Gebündelter Versand senkte die p95-Latenz bei 50 Bearbeitenden auf einem Server von 7.659 ms auf 78 ms. Dazu kommen Versionsverlauf, Kommentare, Karteikarten und Volltextsuche.',
+      },
+    ],
+    numbers: [
+      {
+        value: '208 ms',
+        label: {
+          en: 'p95 edit latency, deployed, 20 editors',
+          de: 'p95-Latenz im Live-Betrieb, 20 Bearbeitende',
+        },
+      },
+      {
+        value: '50',
+        label: { en: 'editors on one page, load-tested', de: 'Bearbeitende pro Seite im Lasttest' },
+      },
+      {
+        value: '78',
+        label: { en: 'unit and integration tests', de: 'Unit- und Integrationstests' },
+      },
+    ],
+    stack: [
+      'TypeScript',
+      'React 18',
+      'Node.js',
+      'Fastify',
+      'WebSockets',
+      'Yjs',
+      'PostgreSQL',
+      'Prisma',
+      'Redis',
+      'Tailwind',
+      'Docker',
+      'GitHub Actions',
+    ],
+    diagram: `[ React UI ] ◀──▶ [ Y.Doc ] ◀──▶ [ IndexedDB ]  (offline)
+      │                │
+      │ HTTPS /api     │ WebSocket /sync (single-use ticket)
+      ▼                ▼
+[ REST · Fastify ] [ sync server · y-protocols ]   × 2 instances
+      │                │            │
+      │                │            └──▶ [ Redis pub/sub ]
+      ▼                ▼
+[ PostgreSQL: accounts, pages, Yjs state ]
+
+Vercel (web) · Render (server) · Supabase (PostgreSQL, files)`,
+    screenshots: [
+      {
+        src: '/img/projects/conote-two-editors.webp',
+        width: 1200,
+        height: 844,
+        alt: {
+          en: 'A shared CoNote page on grid paper: a second editor’s named green cursor and text selection are visible while both people type.',
+          de: 'Eine gemeinsame CoNote-Seite auf kariertem Papier: Der grüne, namentlich gekennzeichnete Cursor und die Textauswahl der zweiten Person sind sichtbar, während beide schreiben.',
+        },
+        caption: { en: 'Two people editing live', de: 'Zwei Personen schreiben live' },
+      },
+    ],
+  },
+  {
+    slug: 'researchos',
+    dir: 'researchos',
+    code: 'PRJ-04',
+    title: 'ResearchOS',
+    subtitle: {
+      en: 'Cited Answers from a Library of Research Papers',
+      de: 'Belegte Antworten aus einer Bibliothek von Forschungsarbeiten',
+    },
+    category: { en: 'RAG', de: 'RAG' },
+    featured: false,
+    repo: 'https://github.com/rohitreddy-github/researchos',
+    demo: 'https://researchos-phi.vercel.app',
+    problem: {
+      en: 'Answers about research papers are only useful if they can be checked. ResearchOS turns a pile of PDFs into a library you can search, question and compare, with every citation linked to its source passage.',
+      de: 'Antworten zu Forschungsarbeiten sind nur nützlich, wenn man sie prüfen kann. ResearchOS macht aus einem Stapel PDFs eine Bibliothek zum Durchsuchen, Befragen und Vergleichen; jedes Zitat führt zur Quellpassage.',
+    },
+    built: [
+      {
+        en: '**Hybrid retrieval**: BGE embeddings in Qdrant plus PostgreSQL full-text search, then a cross-encoder re-ranks the best passages. The pipeline is written from scratch, without LangChain.',
+        de: '**Hybrides Retrieval**: BGE-Embeddings in Qdrant plus PostgreSQL-Volltextsuche, danach ordnet ein Cross-Encoder die besten Passagen neu. Die Pipeline ist selbst geschrieben, ohne LangChain.',
+      },
+      {
+        en: '**Citation checks**: citations that match no retrieved passage are removed, and answers without a source are marked as unverified. Works with Gemini, OpenAI, Claude or Ollama, or with no model at all.',
+        de: '**Zitatprüfung**: Zitate ohne passende gefundene Passage werden entfernt, Antworten ohne Quelle als ungeprüft markiert. Funktioniert mit Gemini, OpenAI, Claude oder Ollama – oder ganz ohne Modell.',
+      },
+      {
+        en: 'Celery workers read PDFs, draft literature reviews and look for research gaps. Side-by-side paper comparison, a knowledge graph, and Docker Compose with Prometheus and Grafana.',
+        de: 'Celery-Worker lesen PDFs, entwerfen Literaturübersichten und suchen Forschungslücken. Dazu direkter Vergleich von Arbeiten, ein Wissensgraph und Docker Compose mit Prometheus und Grafana.',
+      },
+    ],
+    numbers: [
+      {
+        value: '2–6',
+        label: { en: 'papers compared side by side', de: 'Arbeiten im direkten Vergleich' },
+      },
+      {
+        value: '≥ 85%',
+        label: {
+          en: 'backend test coverage, enforced in CI',
+          de: 'Backend-Testabdeckung, in CI erzwungen',
+        },
+      },
+      { value: '8', label: { en: 'papers in the live demo', de: 'Arbeiten in der Live-Demo' } },
+    ],
+    stack: [
+      'Python',
+      'FastAPI',
+      'React',
+      'TypeScript',
+      'PostgreSQL',
+      'Qdrant',
+      'Celery',
+      'Redis',
+      'MinIO',
+      'Docker',
+      'Prometheus',
+      'Grafana',
+    ],
+    diagram: `[ browser ] ──▶ [ nginx ] ──┬──▶ [ React website ]
+                            └──▶ [ FastAPI ]
+                                      │
+        ┌──────────────┬──────────────┼───────────────┐
+        ▼              ▼              ▼               ▼
+  [ PostgreSQL ]   [ Qdrant ]     [ MinIO ]    [ Redis + Celery ]
+   words, notes     meaning         PDFs       read · review · gaps
+        │              │
+        └──────┬───────┘
+               ▼
+     [ cross-encoder re-rank ] ──▶ [ LLM ] ──▶ citation check ──▶ answer`,
+    screenshots: [
+      {
+        src: '/img/projects/researchos-answer.webp',
+        width: 1200,
+        height: 750,
+        alt: {
+          en: 'ResearchOS assistant: an answer with numbered citations and the supporting passage from the paper.',
+          de: 'ResearchOS-Assistent: eine Antwort mit nummerierten Zitaten und der belegenden Passage aus der Arbeit.',
+        },
+        caption: { en: 'Answer with its source', de: 'Antwort mit Quelle' },
+      },
+      {
+        src: '/img/projects/researchos-comparison.webp',
+        width: 1200,
+        height: 750,
+        alt: {
+          en: 'ResearchOS comparison table of three papers side by side.',
+          de: 'ResearchOS-Vergleichstabelle mit drei Arbeiten nebeneinander.',
+        },
+        caption: { en: 'Comparing three papers', de: 'Vergleich von drei Arbeiten' },
+      },
+      {
+        src: '/img/projects/researchos-graph.webp',
+        width: 1200,
+        height: 750,
+        alt: {
+          en: 'ResearchOS knowledge graph connecting papers, topics, methods and people.',
+          de: 'ResearchOS-Wissensgraph, der Arbeiten, Themen, Methoden und Personen verbindet.',
+        },
+        caption: { en: 'Knowledge graph', de: 'Wissensgraph' },
+      },
+    ],
   },
   {
     slug: 'estimate',
     dir: 'estimate',
-    code: 'PRJ-03',
+    code: 'PRJ-05',
     title: 'EstiMate',
     subtitle: {
       en: 'Production MLOps for Automated Property Appraisal',
       de: 'Produktives MLOps für automatisierte Immobilienbewertung',
     },
+    category: { en: 'MLOps', de: 'MLOps' },
     featured: false,
     repo: 'https://github.com/rohitreddy-github/EstiMate---Production-MLOps-for-Automated-Property-Appraisal',
     problem: {
@@ -215,60 +436,5 @@ Helm: app chart + kube-prometheus-stack`,
                    [ feature registry ]
 
    Docker Compose · resource limits · --scale app=4`,
-  },
-  {
-    slug: 'event-approval',
-    dir: 'event-approval-system',
-    code: 'PRJ-04',
-    title: 'Enterprise Event Orchestration and Approval System',
-    subtitle: { en: 'Team project', de: 'Teamprojekt' },
-    featured: false,
-    team: true,
-    repo: 'https://github.com/akashakee/event-approval-system',
-    repoLabel: { en: 'team repo ↗', de: 'Team-Repo ↗' },
-    problem: {
-      en: 'Student event proposals with budgets need a traceable faculty approval workflow.',
-      de: 'Studentische Veranstaltungsanträge mit Budget brauchen einen nachvollziehbaren Genehmigungsprozess durch Lehrende.',
-    },
-    built: [
-      {
-        en: 'FastAPI + React 18 monorepo with JWT stateless auth and role-based access (Student / Faculty).',
-        de: 'Monorepo mit FastAPI und React 18, zustandsloser JWT-Authentifizierung und rollenbasiertem Zugriff (Student / Lehrende).',
-      },
-      {
-        en: 'PostgreSQL + SQLAlchemy + Alembic migrations, server-side budget calculations and a Tailwind UI.',
-        de: 'PostgreSQL mit SQLAlchemy und Alembic-Migrationen, serverseitige Budgetberechnung und eine Tailwind-Oberfläche.',
-      },
-      {
-        en: 'Docker + GitHub Actions CI with Pytest and security checks. Designed for 1,000+ concurrent users (a design target, not a measured load test).',
-        de: 'Docker und GitHub-Actions-CI mit Pytest und Sicherheitsprüfungen. Ausgelegt für mehr als 1.000 gleichzeitige Nutzer (Designziel, kein gemessener Lasttest).',
-      },
-    ],
-    numbers: [
-      {
-        value: '1,000+',
-        label: { en: 'concurrent users (designed for)', de: 'gleichzeitige Nutzer (Designziel)' },
-      },
-      { value: '2', label: { en: 'roles: Student / Faculty', de: 'Rollen: Student / Lehrende' } },
-    ],
-    stack: [
-      'FastAPI',
-      'React 18',
-      'PostgreSQL',
-      'SQLAlchemy',
-      'Alembic',
-      'Docker',
-      'GitHub Actions',
-      'Tailwind',
-    ],
-    diagram: `[ React 18 + Tailwind ]
-          │  JWT (stateless)
-          ▼
-[ FastAPI ] ── roles: Student / Faculty
-          │  server-side budget calculation
-          ▼
-[ SQLAlchemy ] ──▶ [ PostgreSQL ]  (Alembic migrations)
-
-CI: GitHub Actions ──▶ Pytest + security checks ──▶ Docker`,
   },
 ]);

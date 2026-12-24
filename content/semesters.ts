@@ -1,7 +1,8 @@
 import { z } from 'zod';
 import { l10n } from './schema';
 
-// Source: the six SRM University-AP grade cards (exam month, SGPA, cumulative CGPA, credits earned).
+// Source: SRM University-AP grade cards for semesters 1-6 (exam month, SGPA, CGPA, credits earned).
+// Semester 7: values from Rohit.
 const semesterSchema = z.object({
   n: z.number().int().min(1).max(8),
   period: l10n,
@@ -62,8 +63,11 @@ export const semesters = z.array(semesterSchema).parse([
   },
   {
     n: 7,
-    period: { en: 'To be completed by Jun 2027', de: 'Abschluss bis Jun. 2027' },
-    done: false,
+    period: { en: 'Dec 2026', de: 'Dez. 2026' },
+    sgpa: '9.44',
+    cgpa: '8.57',
+    credits: 9,
+    done: true,
   },
   {
     n: 8,

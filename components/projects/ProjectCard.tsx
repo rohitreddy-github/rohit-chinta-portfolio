@@ -20,6 +20,7 @@ export function ProjectCard({ project }: { project: Project }) {
         <span className="whitespace-nowrap">
           <span className="prompt">$</span> cd {p.dir}/
         </span>
+        <HudChip tone="muted">{p.category[locale]}</HudChip>
         {p.featured ? <HudChip tone="solid">★ {t('featured')}</HudChip> : null}
         {p.team ? <HudChip tone="muted">{t('team')}</HudChip> : null}
         {p.status ? <HudChip tone="orange">{p.status[locale]}</HudChip> : null}
@@ -98,6 +99,11 @@ export function ProjectCard({ project }: { project: Project }) {
           <a href={p.repo} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
             [ {p.repoLabel ? p.repoLabel[locale] : t('repo')} ]
             <span className="sr-only"> — {p.title} (GitHub)</span>
+          </a>
+        ) : null}
+        {p.demo ? (
+          <a href={p.demo} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
+            [ {t('demo')} ]<span className="sr-only"> — {p.title}</span>
           </a>
         ) : null}
         {p.diagram ? (

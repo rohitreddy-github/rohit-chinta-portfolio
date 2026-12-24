@@ -67,10 +67,13 @@ export const projectSchema = z.object({
   code: z.string(),
   title: z.string(),
   subtitle: l10n,
+  /** Field label shown as a chip, e.g. "Cloud DevOps". */
+  category: l10n,
   featured: z.boolean(),
   team: z.boolean().default(false),
   repo: url.optional(),
   repoLabel: l10n.optional(),
+  demo: url.optional(),
   problem: l10n,
   built: z.array(l10n).min(1),
   numbers: z.array(number).optional(),

@@ -138,4 +138,4 @@ See `/en/privacy`.
 - Have a German speaker review `messages/de.json` and the `de` strings in `content/`
 - Optional: live demo URLs for projects
 - Update `public/cv/Rohit_Nagendra_Reddy_Chinta_CV.pdf` whenever the resume changes
-- Add semester 7 and 8 results to `content/semesters.ts` when they are published
+- Add the semester 8 results to `content/semesters.ts` when they are published

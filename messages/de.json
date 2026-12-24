@@ -1,7 +1,7 @@
 {
   "Meta": {
     "title": "Rohit Nagendra Reddy Chinta — CS · Edge AI · Risk-aware ML",
-    "description": "Portfolio von Rohit Nagendra Reddy Chinta, B.Tech Informatik an der SRM University-AP: Forschung zu risikobewusstem ML und Edge AI, produktive ML-Projekte und eine Bewerbung für einen englischsprachigen M.Sc. in Deutschland (WS 2027).",
+    "description": "Portfolio von Rohit Nagendra Reddy Chinta, B.Tech Informatik an der SRM University-AP: Forschung zu risikobewusstem ML und Edge AI, Cloud-, Full-Stack- und ML-Projekte und eine Bewerbung für einen englischsprachigen M.Sc. in Deutschland (WS 2027).",
     "ogAlt": "RNRC//OS: Rohit Nagendra Reddy Chinta"
   },
   "Nav": {
@@ -105,8 +105,11 @@
     "hideArchitecture": "Architektur ausblenden",
     "screenshots": "Screenshots",
     "hideScreenshots": "Screenshots ausblenden",
-    "archiveCmd": "ls ~/archive",
-    "archiveText": "mehr auf GitHub ↗",
+    "demo": "Live-Demo ↗",
+    "exploreCmd": "ls ~/repositories",
+    "exploreTitle": "Noch mehr entdecken?",
+    "exploreText": "Alle meine Repositories sind auf GitHub.",
+    "exploreCta": "Zu meinen Repositories ↗",
     "storyHook": "Story"
   },
   "Experience": {
@@ -125,13 +128,13 @@
     "credits": "{n} Credits",
     "examMonth": "Prüfung",
     "upcoming": "Ausstehend",
-    "upcomingNote": "S7–S8 · bis Jun. 2027",
+    "upcomingNote": "bis Jun. 2027",
     "byJune2027": "bis Jun. 2027",
     "cgpaLong": "CGPA (kumuliert)",
     "sgpaLong": "SGPA (pro Semester)",
     "semesterShort": "Semester",
     "creditsShort": "Credits",
-    "chartSummary": "Liniendiagramm: Der kumulierte CGPA ist in jedem Semester gestiegen, von {from} nach Semester 1 auf {to} nach Semester {n}. Die Semester 7 und 8 werden bis Juni 2027 abgeschlossen."
+    "chartSummary": "Liniendiagramm: Der kumulierte CGPA ist in jedem Semester gestiegen, von {from} nach Semester 1 auf {to} nach Semester {n}. Semester 8 wird bis Juni 2027 abgeschlossen."
   },
   "Skills": {
     "usedIn": "Eingesetzt in: {list}",

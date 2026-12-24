@@ -7,8 +7,8 @@ export const profile = profileSchema.parse({
   shortName: 'Rohit',
   monogram: 'RNRC',
   tagline: {
-    en: 'CS undergrad · Edge AI · Risk-aware ML · Full-stack',
-    de: 'Informatikstudent · Edge AI · Risikobewusstes ML · Full-Stack',
+    en: 'CS undergrad',
+    de: 'Informatikstudent',
   },
   status: {
     en: 'Seeking an English-taught M.Sc. in Computer Science in Germany — Winter Semester 2027',
@@ -26,7 +26,7 @@ export const profile = profileSchema.parse({
   // §3.4 HUD strip
   hud: [
     { key: 'lv', label: { en: 'LV.04 (4th year)', de: 'LV.04 (4. Studienjahr)' } },
-    { key: 'cgpa', label: { en: 'CGPA 8.51', de: 'CGPA 8.51' } },
+    { key: 'cgpa', label: { en: 'CGPA 8.57', de: 'CGPA 8.57' } },
     { key: 'ielts', label: { en: 'IELTS 7.5', de: 'IELTS 7.5' } },
     { key: 'dmat', label: { en: 'dMAT 281/400', de: 'dMAT 281/400' } },
     { key: 'de', label: { en: 'Deutsch A2', de: 'Deutsch A2' } },

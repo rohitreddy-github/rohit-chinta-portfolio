@@ -24,6 +24,8 @@ export function GpaChart() {
 
   const last = done[done.length - 1];
   const firstUpcoming = semesters.find((s) => !s.done);
+  // shaded band: just after the last result to the end of the plot
+  const upcomingX = x(last.n) + 16;
   const summary = t('chartSummary', {
     from: fmt(done[0].cgpa!),
     to: fmt(last.cgpa!),
@@ -73,19 +75,14 @@ export function GpaChart() {
           {firstUpcoming ? (
             <g>
               <rect
-                x={x(firstUpcoming.n) - 30}
+                x={upcomingX}
                 y={PAD.t - 12}
-                width={W - PAD.r - x(firstUpcoming.n) + 30}
+                width={W - PAD.r - upcomingX}
                 height={H - PAD.t - PAD.b + 12}
                 fill="var(--fg)"
                 opacity="0.04"
               />
-              <text
-                x={(x(firstUpcoming.n) + x(semesters.length)) / 2}
-                y={y(9.75)}
-                textAnchor="middle"
-                className="gpa-note"
-              >
+              <text x={W - PAD.r - 8} y={y(9.75)} textAnchor="end" className="gpa-note">
                 {t('upcomingNote')}
               </text>
             </g>
@@ -151,7 +148,7 @@ export function GpaChart() {
           {done.map((s) => (
             <g key={s.n} className="gpa-point">
               <title>
-                {`${t('semester', { n: s.n })} · ${s.period[locale]} — ${t('cgpa')} ${fmt(s.cgpa!)} · ${t('sgpa')} ${fmt(s.sgpa!)} · ${t('credits', { n: s.credits ?? 0 })}`}
+                {`${t('semester', { n: s.n })} · ${s.period[locale]} — ${t('cgpa')} ${fmt(s.cgpa!)} · ${t('sgpa')} ${fmt(s.sgpa!)}${s.credits ? ` · ${t('credits', { n: s.credits })}` : ''}`}
               </title>
               <rect
                 x={x(s.n) - 4}

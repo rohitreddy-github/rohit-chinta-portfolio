@@ -39,7 +39,7 @@ export const inventory = z.array(inventoryGroupSchema).parse([
       { name: 'Prometheus' },
       { name: 'Grafana' },
       { name: 'Microsoft Azure', aliases: ['Azure'] },
-      { name: 'AWS', level: 2 },
+      { name: 'AWS', level: 2, aliases: ['AWS CDK'] },
       { name: 'GitHub Actions' },
       { name: 'Git' },
       { name: 'Salesforce (Apex, LWC)' },
